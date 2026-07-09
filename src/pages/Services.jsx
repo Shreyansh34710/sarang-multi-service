@@ -3,7 +3,7 @@ import { services } from "../data/servicesData.jsx";
 
 export default function Services() {
   return (
-    <>
+    <div data-aos="fade-up">
       {/* Hero Section */}
       <section className="bg-stone-900 text-white py-24">
         <div className="container mx-auto px-6 text-center">
@@ -34,7 +34,7 @@ export default function Services() {
                 />
 
                 <div className="p-8">
-                  <div className="text-orange-600 text-5xl mb-5">
+                  <div className="text-blue-600 text-5xl mb-5">
                     {service.icon}
                   </div>
 
@@ -48,7 +48,7 @@ export default function Services() {
 
                   <Link
                     to={`/services/${service.slug}`}
-                    className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-xl font-semibold transition"
+                    className="inline-block bg-blue-600 hover:bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold transition"
                   >
                     View Details
                   </Link>
@@ -81,6 +81,6 @@ export default function Services() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

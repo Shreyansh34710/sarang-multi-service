@@ -1,205 +1,158 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import {
-  FaBars,
-  FaTimes,
-  FaPhoneAlt,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { FaWhatsapp } from "react-icons/fa";
+
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Gallery", path: "/gallery" },
+  { name: "Contact", path: "/contact" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLink =
-    "hover:text-orange-600 transition font-medium";
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
 
-  const activeLink =
-    "text-orange-600 font-semibold";
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md">
-
-      <div className="max-w-7xl mx-auto px-6">
-
-        <div className="flex justify-between items-center h-20">
-
-          {/* Logo */}
-
-          <Link to="/" className="flex items-center gap-3">
-
-            <div className="bg-orange-600 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">
-              S
-            </div>
-
-            <div>
-
-              <h2 className="text-xl font-bold text-stone-800">
-                Sarang Multi Services
-              </h2>
-
-              <p className="text-sm text-gray-500">
-                Government Contractor
-              </p>
-
-            </div>
-
-          </Link>
-
-          {/* Desktop Menu */}
-
-          <nav className="hidden lg:flex items-center gap-8">
-
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? activeLink : navLink
-              }
-            >
-              Home
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                isActive ? activeLink : navLink
-              }
-            >
-              About
-            </NavLink>
-
-            <NavLink
-              to="/services"
-              className={({ isActive }) =>
-                isActive ? activeLink : navLink
-              }
-            >
-              Services
-            </NavLink>
-
-            <NavLink
-              to="/gallery"
-              className={({ isActive }) =>
-                isActive ? activeLink : navLink
-              }
-            >
-              Gallery
-            </NavLink>
-
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                isActive ? activeLink : navLink
-              }
-            >
-              Contact
-            </NavLink>
-
-          </nav>
-
-          {/* Right Side */}
-
-          <div className="hidden lg:flex items-center gap-4">
-
-            <a
-              href="tel:+918868803808"
-              className="flex items-center gap-2 bg-stone-100 px-4 py-3 rounded-xl hover:bg-orange-100 transition"
-            >
-              <FaPhoneAlt className="text-orange-600" />
-              <span className="font-medium">
-                Call Now
-              </span>
-            </a>
-
-            <a
-              href="https://wa.me/918868803808"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-xl flex items-center gap-2 transition"
-            >
-              <FaWhatsapp />
-              WhatsApp
-            </a>
-
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md shadow-lg py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="w-11/12 max-w-7xl mx-auto flex justify-between items-center">
+        {/* Logo */}
+        <NavLink to="/" className="flex items-center gap-3">
+          <div className="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xl shadow-lg">
+            SMS
           </div>
 
-          {/* Mobile Button */}
+          <div>
+            <h1 className="font-bold text-lg text-gray-800">
+              Sarang Multi Services
+            </h1>
 
-          <button
-            className="lg:hidden text-2xl"
-            onClick={() => setMenuOpen(!menuOpen)}
+            <p className="text-xs text-gray-500">
+              Trusted Government Contractor
+            </p>
+          </div>
+        </NavLink>
+
+        {/* Desktop Menu */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `relative font-medium transition duration-300 ${
+                  isActive
+                    ? "text-primary"
+                    : "text-gray-700 hover:text-primary"
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {item.name}
+
+                  <span
+                    className={`absolute left-0 -bottom-1 h-0.5 bg-primary transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Desktop Buttons */}
+        <div className="hidden lg:flex items-center gap-4">
+          <a
+            href="https://wa.me/919999999999"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 border border-green-500 text-green-600 px-4 py-2 rounded-full hover:bg-green-500 hover:text-white transition"
           >
-            {menuOpen ? <FaTimes /> : <FaBars />}
-          </button>
+            <FaWhatsapp />
+            WhatsApp
+          </a>
 
+          <NavLink
+            to="/contact"
+            className="bg-primary text-white px-5 py-2 rounded-full hover:scale-105 transition"
+          >
+            Get Quote
+          </NavLink>
         </div>
 
+        {/* Mobile Button */}
+        <button
+          className="lg:hidden text-3xl text-primary"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <HiX /> : <HiMenuAlt3 />}
+        </button>
       </div>
 
       {/* Mobile Menu */}
-
-      {menuOpen && (
-
-        <div className="lg:hidden bg-white shadow-lg">
-
-          <div className="flex flex-col p-6 gap-5">
-
-            <NavLink
-              to="/"
-              onClick={() => setMenuOpen(false)}
-            >
-              Home
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              onClick={() => setMenuOpen(false)}
-            >
-              About
-            </NavLink>
-
-            <NavLink
-              to="/services"
-              onClick={() => setMenuOpen(false)}
-            >
-              Services
-            </NavLink>
-
-            <NavLink
-              to="/gallery"
-              onClick={() => setMenuOpen(false)}
-            >
-              Gallery
-            </NavLink>
-
-            <NavLink
-              to="/contact"
-              onClick={() => setMenuOpen(false)}
-            >
-              Contact
-            </NavLink>
+      <div
+        className={`lg:hidden overflow-hidden transition-all duration-500 ${
+          menuOpen ? "max-h-[450px]" : "max-h-0"
+        }`}
+      >
+        <div className="bg-white shadow-lg">
+          <div className="w-11/12 mx-auto py-6 flex flex-col gap-4">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `py-2 text-lg ${
+                    isActive
+                      ? "text-primary font-semibold"
+                      : "text-gray-700"
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
 
             <a
-              href="tel:+918868803808"
-              className="bg-orange-600 text-white rounded-xl py-3 text-center"
-            >
-              Call Now
-            </a>
-
-            <a
-              href="https://wa.me/918868803808"
+              href="https://wa.me/919999999999"
               target="_blank"
               rel="noreferrer"
-              className="bg-green-600 text-white rounded-xl py-3 text-center"
+              className="bg-green-500 text-white text-center py-3 rounded-xl mt-4"
             >
               WhatsApp
             </a>
 
+            <NavLink
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="bg-primary text-white text-center py-3 rounded-xl"
+            >
+              Get Quote
+            </NavLink>
           </div>
-
         </div>
-
-      )}
-
+      </div>
     </header>
-  );
+);
 }

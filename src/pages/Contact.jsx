@@ -40,10 +40,10 @@ export default function Contact() {
   };
 
   return (
-    <>
+    <div data-aos="fade-up">
       {/* Hero */}
 
-      <section className="bg-stone-900 text-white py-24">
+      <section  className="bg-stone-900 text-white py-24">
         <div className="container mx-auto px-6 text-center">
 
           <h1 className="text-5xl font-bold">
@@ -275,6 +275,6 @@ export default function Contact() {
         </div>
 
       </section>
-    </>
+    </div>
   );
 }

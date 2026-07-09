@@ -3,7 +3,7 @@ import WhyChooseUs from "../components/home/WhyChooseUs";
 
 export default function About() {
   return (
-    <>
+    <div data-aos="fade-up">
       {/* Page Header */}
       <section className="bg-stone-900 text-white py-24">
         <div className="container mx-auto px-6 text-center">
@@ -54,6 +54,6 @@ export default function About() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

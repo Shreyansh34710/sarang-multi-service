@@ -1,21 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+/* ===========================
+   Theme
+=========================== */
+
+@theme {
+
+  /* Brand Colors */
+
+  --color-primary:#2563EB;
+  --color-primary-dark:#1D4ED8;
+
+  --color-secondary:#0F172A;
+  --color-secondary-light:#334155;
+
+  --color-accent:#F59E0B;
+
+  --color-success:#22C55E;
+
+  --color-danger:#EF4444;
+
+  --color-light:#F8FAFC;
+
+  --color-dark:#020617;
+
+  --font-display:"Poppins",sans-serif;
+
+  /* Radius */
+
+  --radius-card:1.5rem;
+
+  --radius-btn:0.9rem;
+
+  /* Shadow */
+
+  --shadow-card:
+    0 15px 40px rgba(0,0,0,.08);
+
+  --shadow-hover:
+    0 25px 60px rgba(37,99,235,.18);
+
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background: #f5f5f4;
-  font-family: Arial, Helvetica, sans-serif;
+/* ===========================
+   Base
+=========================== */
+
+html{
+  scroll-behavior:smooth;
 }
 
-* {
-  box-sizing: border-box;
+body{
+
+  font-family:var(--font-display);
+
+  background:var(--color-light);
+
+  color:var(--color-secondary);
+
 }
 
-img {
-  display: block;
-  max-width: 100%;
+section{
+
+  @apply py-24;
+
+}
+
+img{
+
+  @apply select-none;
+
+}
+
+button{
+
+  @apply cursor-pointer;
+
 }

@@ -5,35 +5,33 @@ export default function Button({
   to,
   href,
   onClick,
-  className = "",
+  variant = "primary",
 }) {
-  const styles =
-    "inline-block px-6 py-3 rounded-xl bg-stone-800 text-white font-semibold hover:bg-stone-900 transition duration-300 shadow-md";
 
-  if (to) {
+  const classes =
+
+    variant === "outline"
+
+      ? "px-8 py-4 rounded-xl border-2 border-primary text-primary hover:bg-primary hover:text-white transition"
+
+      : "px-8 py-4 rounded-xl bg-primary hover:bg-primary-dark text-white shadow-xl hover:scale-105 transition";
+
+  if (to)
     return (
-      <Link to={to} className={`${styles} ${className}`}>
+      <Link to={to} className={classes}>
         {children}
       </Link>
     );
-  }
 
-  if (href) {
+  if (href)
     return (
-      <a
-        href={href}
-        className={`${styles} ${className}`}
-      >
+      <a href={href} className={classes}>
         {children}
       </a>
     );
-  }
 
   return (
-    <button
-      onClick={onClick}
-      className={`${styles} ${className}`}
-    >
+    <button onClick={onClick} className={classes}>
       {children}
     </button>
   );

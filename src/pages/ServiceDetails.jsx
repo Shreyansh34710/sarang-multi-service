@@ -1,5 +1,11 @@
-import { Link, useParams } from "react-router-dom";
-import { services } from "../data/servicesData.jsx";
+import { useParams, Link } from "react-router-dom";
+import {
+  FaCheckCircle,
+  FaArrowRight,
+  FaPhoneAlt,
+  FaWhatsapp,
+} from "react-icons/fa";
+import { services } from "../data/servicesData";
 
 export default function ServiceDetails() {
   const { slug } = useParams();
@@ -8,203 +14,134 @@ export default function ServiceDetails() {
 
   if (!service) {
     return (
-      <section className="py-32 text-center">
-        <h2 className="text-4xl font-bold text-red-600">
-          Service Not Found
-        </h2>
+      <section className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-5xl font-bold">404</h1>
+          <p className="text-gray-600 mt-4">Service not found.</p>
 
-        <Link
-          to="/services"
-          className="inline-block mt-8 bg-orange-600 text-white px-8 py-4 rounded-xl"
-        >
-          Back to Services
-        </Link>
+          <Link
+            to="/services"
+            className="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-xl"
+          >
+            Back to Services
+          </Link>
+        </div>
       </section>
     );
   }
 
-  const relatedServices = services
-    .filter((item) => item.slug !== slug)
-    .slice(0, 3);
-
   return (
     <>
       {/* Hero */}
-
       <section
-        className="relative h-[500px] bg-cover bg-center"
+        className="relative h-[420px] flex items-center justify-center bg-cover bg-center"
         style={{
           backgroundImage: `url(${service.hero})`,
         }}
       >
         <div className="absolute inset-0 bg-black/60"></div>
 
-        <div className="relative container mx-auto px-6 h-full flex items-center">
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-5xl font-bold">
+            {service.title}
+          </h1>
 
-          <div className="max-w-3xl text-white">
-
-            <h1 className="text-6xl font-bold">
-              {service.title}
-            </h1>
-
-            <p className="mt-6 text-xl text-gray-200 leading-9">
-              {service.short}
-            </p>
-
-          </div>
-
+          <p className="mt-5 max-w-3xl mx-auto px-5">
+            {service.short}
+          </p>
         </div>
       </section>
 
-      {/* Details */}
-
-      <section className="py-24 bg-white">
-
-        <div className="container mx-auto px-6 grid lg:grid-cols-3 gap-12">
+      {/* Content */}
+      <section className="py-24">
+        <div className="max-w-7xl w-11/12 mx-auto grid lg:grid-cols-3 gap-12">
 
           {/* Left */}
-
           <div className="lg:col-span-2">
 
-            <div className="text-orange-600 text-6xl mb-6">
-              {service.icon}
-            </div>
+            <img
+              src={service.hero}
+              alt={service.title}
+              className="rounded-3xl w-full h-[450px] object-cover shadow-xl"
+            />
 
-            <h2 className="text-4xl font-bold">
-              {service.title}
+            <h2 className="text-4xl font-bold mt-10">
+              About this Service
             </h2>
 
-            <p className="mt-8 text-gray-600 leading-9 text-lg">
+            <p className="text-gray-600 leading-8 mt-6">
               {service.description}
             </p>
 
-            <h3 className="text-3xl font-bold mt-14 mb-8">
-              Service Features
+            <h3 className="text-3xl font-bold mt-12">
+              What's Included
             </h3>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-5 mt-8">
 
-              {service.features.map((feature, index) => (
+              {service.features.map((feature) => (
 
                 <div
-                  key={index}
-                  className="bg-orange-50 rounded-2xl p-5 font-medium"
+                  key={feature}
+                  className="flex items-center gap-3 bg-gray-50 rounded-xl p-4"
                 >
-                  ✓ {feature}
+                  <FaCheckCircle className="text-green-500" />
+
+                  <span>{feature}</span>
+
                 </div>
 
               ))}
 
             </div>
 
-            <div className="mt-16 bg-stone-100 rounded-3xl p-10">
-
-              <h3 className="text-3xl font-bold mb-5">
-                Why Choose Sarang Multi Services?
-              </h3>
-
-              <ul className="space-y-4 text-gray-700 leading-8">
-
-                <li>✔ Professional & Experienced Team</li>
-
-                <li>✔ Government Project Experience</li>
-
-                <li>✔ Timely Project Completion</li>
-
-                <li>✔ Affordable Pricing</li>
-
-                <li>✔ Quality Assurance</li>
-
-                <li>✔ Customer Satisfaction</li>
-
-              </ul>
-
-            </div>
-
           </div>
 
           {/* Sidebar */}
-
           <div>
 
-            <div className="sticky top-28">
+            <div className="sticky top-24 bg-white rounded-3xl shadow-xl p-8">
 
-              <div className="bg-orange-600 text-white rounded-3xl p-8">
+              <h3 className="text-2xl font-bold">
+                Need This Service?
+              </h3>
 
-                <h3 className="text-3xl font-bold">
-                  Need This Service?
-                </h3>
+              <p className="text-gray-600 mt-4 leading-7">
+                Contact our experts today for a free consultation
+                and quotation.
+              </p>
 
-                <p className="mt-5 leading-8">
-                  Contact our team today and get a customized quotation for your project.
-                </p>
+              <a
+                href="tel:+91XXXXXXXXXX"
+                className="flex items-center justify-center gap-3 bg-blue-600 text-white rounded-xl py-4 mt-8 hover:bg-blue-700 transition"
+              >
+                <FaPhoneAlt />
+                Call Now
+              </a>
 
-                <Link
-                  to="/contact"
-                  className="block text-center mt-8 bg-white text-orange-600 py-4 rounded-xl font-semibold"
-                >
-                  Contact Now
-                </Link>
+              <a
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-3 bg-green-500 text-white rounded-xl py-4 mt-4 hover:bg-green-600 transition"
+              >
+                <FaWhatsapp />
+                WhatsApp
+              </a>
 
-              </div>
-
-              <div className="bg-stone-100 rounded-3xl p-8 mt-8">
-
-                <h3 className="text-2xl font-bold mb-5">
-                  Other Services
-                </h3>
-
-                <div className="space-y-4">
-
-                  {relatedServices.map((item) => (
-
-                    <Link
-                      key={item.slug}
-                      to={`/services/${item.slug}`}
-                      className="block p-4 rounded-xl bg-white hover:bg-orange-600 hover:text-white transition"
-                    >
-                      {item.title}
-                    </Link>
-
-                  ))}
-
-                </div>
-
-              </div>
+              <Link
+                to="/contact"
+                className="flex items-center justify-center gap-3 border border-blue-600 text-blue-600 rounded-xl py-4 mt-4 hover:bg-blue-600 hover:text-white transition"
+              >
+                Request Quote
+                <FaArrowRight />
+              </Link>
 
             </div>
 
           </div>
 
         </div>
-
-      </section>
-
-      {/* CTA */}
-
-      <section className="bg-stone-900 text-white py-24">
-
-        <div className="container mx-auto px-6 text-center">
-
-          <h2 className="text-5xl font-bold">
-            Ready to Start Your Project?
-          </h2>
-
-          <p className="mt-6 max-w-3xl mx-auto text-gray-300 leading-8">
-            Whether it's construction, transportation, GeM procurement,
-            educational tours, GST consultancy, manpower supply or office
-            solutions, our team is ready to help you.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-block mt-10 bg-orange-600 hover:bg-orange-700 text-white px-10 py-4 rounded-xl font-semibold transition"
-          >
-            Get Free Consultation
-          </Link>
-
-        </div>
-
       </section>
     </>
   );

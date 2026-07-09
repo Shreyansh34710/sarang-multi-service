@@ -1,17 +1,25 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
 
-import App from "./App";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 import "./index.css";
+import App from "./App";
+
+AOS.init({
+  duration: 900,
+  once: true,
+  easing: "ease-in-out",
+});
+AOS.init({
+  duration: 1000,
+  once: true,
+}); 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </HelmetProvider>
-  </React.StrictMode>
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
 );
