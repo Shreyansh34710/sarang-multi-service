@@ -1,17 +1,30 @@
 export default function SectionTitle({
-  title,
   subtitle,
+  title,
+  description,
   center = true,
 }) {
   return (
-    <div className={`${center ? "text-center" : ""} mb-14`}>
-      <h2 className="text-4xl font-bold text-stone-800">
-        {title}
-      </h2>
-
+    <div
+      className={`mb-16 ${
+        center ? "text-center mx-auto max-w-3xl" : ""
+      }`}
+    >
       {subtitle && (
-        <p className="text-gray-600 mt-4 max-w-3xl mx-auto leading-8">
+        <span className="text-orange-600 uppercase tracking-widest font-semibold">
           {subtitle}
+        </span>
+      )}
+
+      {title && (
+        <h2 className="text-5xl font-bold text-stone-800 mt-4 leading-tight">
+          {title}
+        </h2>
+      )}
+
+      {description && (
+        <p className="mt-6 text-gray-600 leading-8 text-lg">
+          {description}
         </p>
       )}
     </div>
