@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 import {
   FaAward,
   FaClock,
@@ -5,7 +7,11 @@ import {
   FaUsers,
   FaCheckCircle,
   FaTools,
+  FaArrowRight,
 } from "react-icons/fa";
+
+import { Link } from "react-router-dom";
+
 
 const reasons = [
   {
@@ -48,60 +54,167 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section data-aos="fade-left" className="py-24 bg-white">
+  <section className="relative py-24 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
 
-      <div className="max-w-7xl mx-auto w-11/12">
+    {/* Background */}
 
-        <div className="text-center max-w-3xl mx-auto">
+    <div className="absolute -left-24 top-0 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
 
-          <span className="text-primary font-semibold uppercase tracking-widest">
-            Why Choose Us
+    <div className="absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-blue-500/5 blur-3xl"></div>
+
+    <div className="max-w-7xl w-11/12 mx-auto relative z-10">
+
+      {/* Heading */}
+
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: .8 }}
+        viewport={{ once: true }}
+        className="text-center max-w-3xl mx-auto"
+      >
+
+        <span className="uppercase tracking-[4px] text-primary font-semibold">
+          Why Choose Us
+        </span>
+
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-5 text-secondary">
+          We Deliver Excellence
+          <span className="text-primary">
+            {" "}In Every Project
           </span>
+        </h2>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 text-gray-900">
-            We Deliver Excellence in Every Project
-          </h2>
+        <p className="mt-7 text-muted leading-8 text-lg">
+          Sarang Multi Services has earned the trust of
+          government departments, educational institutions
+          and private organizations through consistent quality,
+          transparency and timely project execution.
+        </p>
 
-          <p className="mt-6 text-gray-600 leading-8">
-            Sarang Multi Services has earned the trust of government departments,
-            educational institutions and private organizations by consistently
-            delivering high-quality services with honesty, professionalism and
-            timely execution.
-          </p>
+      </motion.div>
 
-        </div>
+      {/* Cards */}
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
 
-          {reasons.map((item, index) => (
+        {reasons.map((item, index) => (
+
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * .12 }}
+            viewport={{ once: true }}
+            className="
+              group
+              bg-white
+              rounded-[30px]
+              shadow-xl
+              p-8
+              border
+              border-gray-100
+              hover:border-primary
+              hover:-translate-y-3
+              hover:shadow-2xl
+              transition-all
+              duration-500
+            "
+          >
 
             <div
-              key={index}
-              className="group bg-gray-50 rounded-3xl p-8 hover:bg-primary hover:text-white transition-all duration-300 shadow-lg hover:-translate-y-2"
+              className="
+                h-16
+                w-16
+                rounded-2xl
+                bg-primary/10
+                text-primary
+                flex
+                items-center
+                justify-center
+                text-3xl
+                group-hover:bg-primary
+                group-hover:text-white
+                transition-all
+                duration-300
+              "
             >
-
-              <div className="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-3xl mb-6 group-hover:bg-white group-hover:text-primary transition">
-
-                {item.icon}
-
-              </div>
-
-              <h3 className="text-2xl font-bold mb-4">
-                {item.title}
-              </h3>
-
-              <p className="leading-7 text-gray-600 group-hover:text-gray-100">
-                {item.description}
-              </p>
-
+              {item.icon}
             </div>
 
-          ))}
+            <h3 className="text-2xl font-bold mt-7 text-secondary">
+              {item.title}
+            </h3>
 
-        </div>
+            <p className="mt-5 text-muted leading-8">
+              {item.description}
+            </p>
+
+          </motion.div>
+
+        ))}
 
       </div>
 
-    </section>
-  );
-}
+      {/* CTA */}
+
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: .8 }}
+        viewport={{ once: true }}
+        className="
+          mt-24
+          rounded-[32px]
+          bg-gradient-to-r
+          from-primary
+          to-primary-dark
+          p-12
+          lg:p-16
+          text-center
+          text-white
+          shadow-2xl
+        "
+      >
+
+        <h2 className="text-4xl font-bold">
+          Ready To Work With Us?
+        </h2>
+
+        <p className="mt-6 max-w-3xl mx-auto leading-8 text-white/90">
+          Whether you need construction, manpower,
+          transportation, GST consultancy or complete
+          project execution, our experienced team is
+          ready to help.
+        </p>
+
+        <Link
+          to="/contact"
+          className="
+            inline-flex
+            items-center
+            gap-3
+            bg-white
+            text-primary
+            px-8
+            py-4
+            rounded-xl
+            font-semibold
+            mt-10
+            hover:scale-105
+            transition-all
+            duration-300
+          "
+        >
+          Get Free Quote
+
+          <FaArrowRight />
+
+        </Link>
+
+      </motion.div>
+
+    </div>
+
+  </section>
+)};

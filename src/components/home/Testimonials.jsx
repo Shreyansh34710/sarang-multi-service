@@ -1,4 +1,5 @@
-import { FaStar, FaQuoteLeft } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { FaStar, FaQuoteLeft, FaUserCircle } from "react-icons/fa";
 
 const testimonials = [
   {
@@ -24,81 +25,170 @@ const testimonials = [
   },
 ];
 
+const stats = [
+  {
+    number: "15+",
+    title: "Years Experience",
+  },
+  {
+    number: "250+",
+    title: "Projects",
+  },
+  {
+    number: "500+",
+    title: "Happy Clients",
+  },
+  {
+    number: "24/7",
+    title: "Support",
+  },
+];
+
 export default function Testimonials() {
   return (
-    <section data-aos="fade-up" className="py-24 bg-slate-900">
-      <div className="max-w-7xl mx-auto w-11/12">
-        <div className="text-center mb-16">
-          <span className="text-blue-400 font-semibold uppercase tracking-widest">
+    <section className="relative py-24 bg-slate-900 overflow-hidden">
+
+      {/* Background */}
+
+      <div className="absolute -left-20 top-0 h-80 w-80 rounded-full bg-primary/10 blur-3xl"></div>
+
+      <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+      <div className="relative max-w-7xl w-11/12 mx-auto">
+
+        {/* Heading */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: .8 }}
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto"
+        >
+
+          <span className="uppercase tracking-[4px] text-primary font-semibold">
             Testimonials
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-white mt-4">
-            What Our Clients Say
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-5 text-white">
+            What Our Clients
+            <span className="text-primary">
+              {" "}Say
+            </span>
           </h2>
 
-          <p className="text-gray-300 mt-6 max-w-3xl mx-auto leading-8">
-            We are proud to have built long-lasting relationships with
-            government departments, educational institutions and private
-            organizations across India.
+          <p className="mt-6 text-gray-300 leading-8 text-lg">
+            We are proud to have earned the trust of government
+            departments, educational institutions and businesses
+            across India.
           </p>
-        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((item) => (
-            <div
+        </motion.div>
+
+        {/* Cards */}
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
+
+          {testimonials.map((item, index) => (
+
+            <motion.div
               key={item.id}
-              data-aos="flip-left"
-              className="bg-white rounded-3xl p-8 shadow-xl hover:-translate-y-2 transition duration-300"
+              initial={{ opacity: 0, y: 70 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * .15 }}
+              viewport={{ once: true }}
+              className="
+                bg-white/10
+                backdrop-blur-lg
+                border
+                border-white/10
+                rounded-[30px]
+                p-8
+                hover:-translate-y-3
+                hover:bg-white/15
+                transition-all
+                duration-500
+              "
             >
-              <FaQuoteLeft className="text-blue-600 text-4xl mb-6" />
 
-              <div className="flex mb-4 text-yellow-400">
+              <FaQuoteLeft className="text-primary text-5xl mb-6" />
+
+              <div className="flex gap-1 text-yellow-400 mb-5">
+
                 {[...Array(5)].map((_, i) => (
                   <FaStar key={i} />
                 ))}
+
               </div>
 
-              <p className="text-gray-600 leading-7 italic">
+              <p className="text-gray-200 italic leading-8">
                 "{item.feedback}"
               </p>
 
-              <div className="mt-8 border-t pt-5">
-                <h4 className="font-bold text-lg text-gray-900">
-                  {item.name}
-                </h4>
+              <div className="flex items-center gap-4 mt-8 pt-6 border-t border-white/10">
 
-                <p className="text-gray-500">
-                  {item.designation}
-                </p>
+                <FaUserCircle className="text-5xl text-primary" />
+
+                <div>
+
+                  <h4 className="text-white font-bold text-lg">
+                    {item.name}
+                  </h4>
+
+                  <p className="text-gray-400">
+                    {item.designation}
+                  </p>
+
+                </div>
+
               </div>
-            </div>
+
+            </motion.div>
+
           ))}
+
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
-          <div className="text-center">
-            <h3 className="text-4xl font-bold text-blue-400">15+</h3>
-            <p className="text-gray-300 mt-2">Years Experience</p>
-          </div>
+        {/* Statistics */}
 
-          <div className="text-center">
-            <h3 className="text-4xl font-bold text-blue-400">250+</h3>
-            <p className="text-gray-300 mt-2">Projects</p>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: .8 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24"
+        >
 
-          <div className="text-center">
-            <h3 className="text-4xl font-bold text-blue-400">500+</h3>
-            <p className="text-gray-300 mt-2">Happy Clients</p>
-          </div>
+          {stats.map((item, index) => (
 
-          <div className="text-center">
-            <h3 className="text-4xl font-bold text-blue-400">24×7</h3>
-            <p className="text-gray-300 mt-2">Support</p>
-          </div>
-        </div>
+            <div
+              key={index}
+              className="
+                text-center
+                bg-white/5
+                rounded-3xl
+                p-8
+                border
+                border-white/10
+              "
+            >
+
+              <h3 className="text-5xl font-bold text-primary">
+                {item.number}
+              </h3>
+
+              <p className="text-gray-300 mt-4">
+                {item.title}
+              </p>
+
+            </div>
+
+          ))}
+
+        </motion.div>
+
       </div>
+
     </section>
   );
 }

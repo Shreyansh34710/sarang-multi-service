@@ -5,6 +5,9 @@ import { BrowserRouter } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+import { HelmetProvider } from "react-helmet-async";
+import { Toaster } from "react-hot-toast";
+
 import "./index.css";
 import App from "./App";
 
@@ -13,13 +16,14 @@ AOS.init({
   once: true,
   easing: "ease-in-out",
 });
-AOS.init({
-  duration: 1000,
-  once: true,
-}); 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
+  <React.StrictMode>
+    <HelmetProvider>
+      <BrowserRouter>
+      <Toaster position="top-right" />
+        <App />
+      </BrowserRouter>
+    </HelmetProvider>
+  </React.StrictMode>
 );

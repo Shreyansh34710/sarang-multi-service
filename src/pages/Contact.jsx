@@ -1,175 +1,326 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
 import {
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
   FaWhatsapp,
   FaClock,
+  FaPaperPlane,
 } from "react-icons/fa";
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-  });
+  const form = useRef();
 
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
 
-    console.log(form);
+    setLoading(true);
 
-    alert("Thank you! Your message has been sent.");
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        form.current,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
 
-    setForm({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
+      toast.success("Inquiry sent successfully!");
+
+      form.current.reset();
+    } catch (error) {
+      console.error(error);
+
+      toast.error("Unable to send inquiry.");
+    }
+
+    setLoading(false);
   };
 
   return (
-    <div data-aos="fade-up">
-      {/* Hero */}
+    <>
+      {/* ================= HERO ================= */}
 
-      <section  className="bg-stone-900 text-white py-24">
-        <div className="container mx-auto px-6 text-center">
+      <section className="relative h-[55vh] overflow-hidden">
 
-          <h1 className="text-5xl font-bold">
-            Contact Us
-          </h1>
+        <img
+          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800"
+          alt="Contact"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
 
-          <p className="mt-6 max-w-3xl mx-auto text-gray-300 leading-8">
-            We'd love to hear from you. Whether you need construction,
-            transportation, GeM procurement, educational tours,
-            manpower supply or GST consultancy,
-            our team is ready to help.
-          </p>
+        <div className="absolute inset-0 bg-slate-900/75"></div>
+
+        <div className="relative z-10 h-full flex items-center">
+
+          <div className="max-w-7xl w-11/12 mx-auto">
+
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="max-w-3xl"
+            >
+
+              <span className="uppercase tracking-[5px] text-primary font-semibold">
+
+                Contact Us
+
+              </span>
+
+              <h1 className="text-5xl lg:text-7xl font-bold text-white mt-6 leading-tight">
+
+                Let's Build
+                <br />
+                Something Great
+
+              </h1>
+
+              <p className="text-white/90 mt-8 text-lg leading-9">
+
+                We'd love to hear about your project.
+                Whether you need construction,
+                engineering, manpower, transportation,
+                GeM procurement, GST consultancy or
+                any other service, our team is ready
+                to help.
+
+              </p>
+
+            </motion.div>
+
+          </div>
 
         </div>
+
       </section>
 
-      {/* Contact */}
+      {/* ================= CONTACT INFO ================= */}
 
-      <section className="py-24 bg-stone-100">
+      <section className="py-24 bg-white">
 
-        <div className="container mx-auto px-6">
+        <div className="max-w-7xl w-11/12 mx-auto">
 
-          <div className="grid lg:grid-cols-2 gap-14">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-            {/* LEFT */}
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="bg-slate-50 rounded-3xl p-8 shadow-xl"
+            >
 
-            <div>
+              <FaPhoneAlt className="text-primary text-4xl" />
 
-              <h2 className="text-4xl font-bold text-stone-800 mb-10">
+              <h3 className="text-2xl font-bold mt-6">
+
+                Phone
+
+              </h3>
+
+              <p className="text-gray-600 mt-4">
+
+                +91 XXXXX XXXXX
+
+              </p>
+
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="bg-slate-50 rounded-3xl p-8 shadow-xl"
+            >
+
+              <FaEnvelope className="text-primary text-4xl" />
+
+              <h3 className="text-2xl font-bold mt-6">
+
+                Email
+
+              </h3>
+
+              <p className="text-gray-600 mt-4">
+
+                mjsgroup11@gmail.com
+
+              </p>
+
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="bg-slate-50 rounded-3xl p-8 shadow-xl"
+            >
+
+              <FaMapMarkerAlt className="text-primary text-4xl" />
+
+              <h3 className="text-2xl font-bold mt-6">
+
+                Office
+
+              </h3>
+
+              <p className="text-gray-600 mt-4">
+
+                Add Your Office Address Here
+
+              </p>
+
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -10 }}
+              className="bg-slate-50 rounded-3xl p-8 shadow-xl"
+            >
+
+              <FaClock className="text-primary text-4xl" />
+
+              <h3 className="text-2xl font-bold mt-6">
+
+                Working Hours
+
+              </h3>
+
+              <p className="text-gray-600 mt-4">
+
+                Monday – Saturday
+
+                <br />
+
+                9:00 AM – 6:00 PM
+
+              </p>
+
+            </motion.div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+            {/* ================= CONTACT FORM ================= */}
+
+      <section className="py-24 bg-slate-50">
+
+        <div className="max-w-7xl w-11/12 mx-auto">
+
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+
+            {/* Left Content */}
+
+            <motion.div
+              initial={{ opacity: 0, x: -80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+
+              <span className="uppercase tracking-[4px] text-primary font-semibold">
+
                 Get In Touch
+
+              </span>
+
+              <h2 className="text-5xl font-bold text-secondary mt-5 leading-tight">
+
+                Tell Us About
+                <br />
+                Your Project
+
               </h2>
 
-              <div className="space-y-8">
+              <p className="mt-8 text-gray-600 leading-8">
 
-                <div className="flex gap-5 bg-white p-6 rounded-2xl shadow">
+                Fill out the enquiry form and our experts will
+                contact you shortly with the best solution,
+                pricing and project guidance.
 
-                  <FaPhoneAlt className="text-2xl text-orange-600 mt-1" />
+              </p>
+
+              <div className="mt-12 space-y-8">
+
+                <div className="flex gap-5">
+
+                  <div className="h-14 w-14 rounded-full bg-primary text-white flex items-center justify-center">
+
+                    <FaWhatsapp />
+
+                  </div>
 
                   <div>
 
-                    <h3 className="font-bold text-xl">
-                      Phone
-                    </h3>
+                    <h4 className="font-bold text-xl">
 
-                    <p className="text-gray-600">
-                      +91 8868803808
-                    </p>
+                      WhatsApp Support
 
-                    <p className="text-gray-600">
-                      +91 9528721445
+                    </h4>
+
+                    <p className="text-gray-600 mt-2">
+
+                      Available Monday to Saturday
+
                     </p>
 
                   </div>
 
                 </div>
 
-                <div className="flex gap-5 bg-white p-6 rounded-2xl shadow">
+                <div className="flex gap-5">
 
-                  <FaWhatsapp className="text-2xl text-green-600 mt-1" />
+                  <div className="h-14 w-14 rounded-full bg-primary text-white flex items-center justify-center">
+
+                    <FaEnvelope />
+
+                  </div>
 
                   <div>
 
-                    <h3 className="font-bold text-xl">
-                      WhatsApp
-                    </h3>
+                    <h4 className="font-bold text-xl">
 
-                    <p className="text-gray-600">
-                      +91 8868803808
+                      Email Support
+
+                    </h4>
+
+                    <p className="text-gray-600 mt-2">
+
+                      Response within 24 Hours
+
                     </p>
 
                   </div>
 
                 </div>
 
-                <div className="flex gap-5 bg-white p-6 rounded-2xl shadow">
+                <div className="flex gap-5">
 
-                  <FaEnvelope className="text-2xl text-red-600 mt-1" />
+                  <div className="h-14 w-14 rounded-full bg-primary text-white flex items-center justify-center">
 
-                  <div>
-
-                    <h3 className="font-bold text-xl">
-                      Email
-                    </h3>
-
-                    <p className="text-gray-600">
-                      info@sarangmultiservices.com
-                    </p>
+                    <FaClock />
 
                   </div>
 
-                </div>
-
-                <div className="flex gap-5 bg-white p-6 rounded-2xl shadow">
-
-                  <FaMapMarkerAlt className="text-2xl text-blue-600 mt-1" />
-
                   <div>
 
-                    <h3 className="font-bold text-xl">
-                      Address
-                    </h3>
+                    <h4 className="font-bold text-xl">
 
-                    <p className="text-gray-600">
-                      Meerut, Uttar Pradesh, India
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <div className="flex gap-5 bg-white p-6 rounded-2xl shadow">
-
-                  <FaClock className="text-2xl text-orange-600 mt-1" />
-
-                  <div>
-
-                    <h3 className="font-bold text-xl">
                       Working Hours
-                    </h3>
 
-                    <p className="text-gray-600">
-                      Monday - Saturday
-                    </p>
+                    </h4>
 
-                    <p className="text-gray-600">
-                      9:00 AM - 7:00 PM
+                    <p className="text-gray-600 mt-2">
+
+                      Monday – Saturday
+
+                      <br />
+
+                      9:00 AM – 6:00 PM
+
                     </p>
 
                   </div>
@@ -178,74 +329,141 @@ export default function Contact() {
 
               </div>
 
-            </div>
+            </motion.div>
 
-            {/* RIGHT */}
+            {/* Contact Form */}
 
-            <div className="bg-white rounded-3xl shadow-xl p-10">
+            <motion.div
+              initial={{ opacity: 0, x: 80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="bg-white rounded-[30px] shadow-2xl p-10"
+            >
 
-              <h2 className="text-3xl font-bold mb-8">
-                Send Message
-              </h2>
+              <form
+                ref={form}
+                onSubmit={sendEmail}
+                className="space-y-6"
+              >
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid md:grid-cols-2 gap-6">
 
-                <input
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Full Name"
-                  required
-                  className="w-full border rounded-xl p-4"
-                />
+                  <input
+                    type="text"
+                    name="user_name"
+                    placeholder="Full Name"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-primary"
+                  />
 
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="Email"
-                  required
-                  className="w-full border rounded-xl p-4"
-                />
+                  <input
+                    type="email"
+                    name="user_email"
+                    placeholder="Email Address"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-primary"
+                  />
 
-                <input
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="Phone Number"
-                  required
-                  className="w-full border rounded-xl p-4"
-                />
+                </div>
 
-                <input
-                  name="subject"
-                  value={form.subject}
-                  onChange={handleChange}
-                  placeholder="Subject"
-                  required
-                  className="w-full border rounded-xl p-4"
-                />
+                <div className="grid md:grid-cols-2 gap-6">
+
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    pattern="[0-9]{10}"
+                    title="Enter a valid 10-digit phone number"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-primary"
+                  />
+
+                  <select
+                    name="service"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none focus:border-primary"
+                  >
+
+                    <option value="">
+                      Select Service
+                    </option>
+
+                    <option value="Construction & Maintenance">
+                      Construction & Maintenance
+                    </option>
+
+                    <option value="Educational Tours">
+                      Educational Tours
+                    </option>
+
+                    <option value="Vehicle Hiring">
+                      Vehicle Hiring
+                    </option>
+
+                    <option value="GeM Procurement">
+                      GeM Procurement
+                    </option>
+
+                    <option value="GST & ITR Consultancy">
+                      GST & ITR Consultancy
+                    </option>
+
+                    <option value="Office Supplies">
+                      Office Supplies
+                    </option>
+
+                    <option value="Manpower Supply">
+                      Manpower Supply
+                    </option>
+
+                    <option value="Event Management">
+                      Event Management
+                    </option>
+
+                    <option value="Material Supply">
+                      Material Supply
+                    </option>
+
+                    <option value="Engineering Services">
+                      Engineering Services
+                    </option>
+
+                  </select>
+
+                </div>
 
                 <textarea
-                  rows="6"
                   name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  placeholder="Message"
+                  rows="6"
                   required
-                  className="w-full border rounded-xl p-4"
+                  placeholder="Tell us about your project..."
+                  className="w-full border border-gray-300 rounded-xl px-5 py-4 outline-none resize-none focus:border-primary"
                 />
 
                 <button
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-xl font-semibold transition"
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-3 transition duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Send Message
+
+                  {loading ? (
+                    <>
+                      <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <FaPaperPlane />
+                      Send Inquiry
+                    </>
+                  )}
+
                 </button>
 
               </form>
 
-            </div>
+            </motion.div>
 
           </div>
 
@@ -253,28 +471,138 @@ export default function Contact() {
 
       </section>
 
-      {/* Google Map */}
+            {/* ================= GOOGLE MAP ================= */}
 
-      <section className="pb-24 bg-stone-100">
+      <section className="py-24 bg-white">
 
-        <div className="container mx-auto px-6">
+        <div className="max-w-7xl w-11/12 mx-auto">
 
-          <div className="overflow-hidden rounded-3xl shadow-xl">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-14"
+          >
+
+            <span className="uppercase tracking-[4px] text-primary font-semibold">
+
+              Visit Us
+
+            </span>
+
+            <h2 className="text-5xl font-bold text-secondary mt-5">
+
+              Our Office Location
+
+            </h2>
+
+            <p className="text-gray-600 mt-6 max-w-3xl mx-auto leading-8">
+
+              Meet our team, discuss your project requirements,
+              and explore how Sarang Multi Services can help you
+              with construction, engineering, transportation,
+              procurement, consultancy and many other services.
+
+            </p>
+
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: .95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: .8 }}
+            className="overflow-hidden rounded-[32px] shadow-2xl"
+          >
 
             <iframe
-              title="Location"
-              src="https://www.google.com/maps?q=Meerut,Uttar%20Pradesh&output=embed"
+              title="Google Map"
+              src="https://www.google.com/maps/embed?pb="
               width="100%"
               height="500"
               loading="lazy"
               allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full border-0"
             />
 
-          </div>
+          </motion.div>
 
         </div>
 
       </section>
-    </div>
+
+      {/* ================= CTA ================= */}
+
+      <section className="py-24 bg-gradient-to-r from-primary to-primary-dark">
+
+        <div className="max-w-7xl w-11/12 mx-auto">
+
+          <motion.div
+            initial={{ opacity: 0, y: 70 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: .8 }}
+            className="text-center text-white"
+          >
+
+            <span className="uppercase tracking-[4px] font-semibold">
+
+              Ready To Work With Us?
+
+            </span>
+
+            <h2 className="text-5xl md:text-6xl font-bold mt-6">
+
+              Let's Build Something Great Together
+
+            </h2>
+
+            <p className="max-w-3xl mx-auto mt-8 text-white/90 leading-8">
+
+              Whether you're planning a construction project,
+              looking for manpower, transportation,
+              educational tours, GST consultancy,
+              office supplies or engineering services,
+              we're here to help.
+
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-6 mt-12">
+
+              <a
+                href="tel:+91XXXXXXXXXX"
+                className="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:scale-105 transition duration-300"
+              >
+
+                <FaPhoneAlt className="inline mr-2" />
+
+                Call Now
+
+              </a>
+
+              <a
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank"
+                rel="noreferrer"
+                className="border-2 border-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-primary transition duration-300"
+              >
+
+                <FaWhatsapp className="inline mr-2" />
+
+                WhatsApp Us
+
+              </a>
+
+            </div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+    </>
   );
 }

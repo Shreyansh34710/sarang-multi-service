@@ -1,80 +1,108 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* ===========================
-   Theme
+   Theme Configuration
 =========================== */
 
 @theme {
-
   /* Brand Colors */
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-light: #60a5fa;
 
-  --color-primary:#2563EB;
-  --color-primary-dark:#1D4ED8;
+  /* Text Colors */
+  --color-secondary: #0f172a;
+  --color-muted: #64748b;
 
-  --color-secondary:#0F172A;
-  --color-secondary-light:#334155;
+  /* Background Colors */
+  --color-light: #f8fafc;
+  --color-card: #ffffff;
+  --color-dark: #020617;
 
-  --color-accent:#F59E0B;
+  /* Accent Colors */
+  --color-accent: #f59e0b;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
 
-  --color-success:#22C55E;
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 
-  --color-danger:#EF4444;
-
-  --color-light:#F8FAFC;
-
-  --color-dark:#020617;
-
-  --font-display:"Poppins",sans-serif;
-
-  /* Radius */
-
-  --radius-card:1.5rem;
-
-  --radius-btn:0.9rem;
-
-  /* Shadow */
-
-  --shadow-card:
-    0 15px 40px rgba(0,0,0,.08);
-
-  --shadow-hover:
-    0 25px 60px rgba(37,99,235,.18);
-
+  /* Shadows */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 45px rgba(37, 99, 235, 0.15);
 }
 
 /* ===========================
-   Base
+   Global Styles
 =========================== */
 
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-
-  font-family:var(--font-display);
-
-  background:var(--color-light);
-
-  color:var(--color-secondary);
-
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-light);
+  color: var(--color-secondary);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
 }
 
-section{
+* {
+  box-sizing: border-box;
+}
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ===========================
+   Custom Utility Classes
+=========================== */
+
+.section {
   @apply py-24;
-
 }
 
-img{
-
-  @apply select-none;
-
+.container-custom {
+  @apply w-11/12 max-w-7xl mx-auto;
 }
 
-button{
+.btn-primary {
+  @apply bg-primary text-white px-7 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 hover:bg-primary-dark;
+}
 
-  @apply cursor-pointer;
+.btn-secondary {
+  @apply border-2 border-primary text-primary px-7 py-3 rounded-xl font-semibold transition-all duration-300 hover:bg-primary hover:text-white;
+}
 
+.card {
+  @apply bg-card rounded-3xl shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+}
+
+.section-title {
+  @apply text-4xl md:text-5xl font-bold text-secondary;
+}
+
+.section-subtitle {
+  @apply uppercase tracking-[4px] text-primary font-semibold;
+}
+
+.paragraph {
+  @apply text-muted leading-8;
 }

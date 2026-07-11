@@ -1,61 +1,61 @@
 import {
   FaPhoneAlt,
   FaEnvelope,
-  FaWhatsapp,
   FaMapMarkerAlt,
+  FaWhatsapp,
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
-  FaArrowRight,
+  FaArrowUp,
 } from "react-icons/fa";
+
 import { Link } from "react-router-dom";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-aos="fade-up" className="bg-slate-950 text-gray-300">
+    <footer className="relative bg-slate-950 text-white overflow-hidden">
 
-      {/* CTA */}
-      <div className="max-w-7xl w-11/12 mx-auto">
-        <div className="bg-blue-600 rounded-3xl p-10 md:p-14 flex flex-col lg:flex-row justify-between items-center gap-8 -translate-y-16 shadow-2xl">
+      {/* Background */}
 
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
-              Ready to Start Your Project?
-            </h2>
+      <div className="absolute -left-24 top-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
 
-            <p className="text-blue-100 mt-3">
-              Contact Sarang Multi Services today for reliable and professional business solutions.
-            </p>
-          </div>
+      <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
 
-          <Link
-            to="/contact"
-            className="bg-white text-blue-700 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition"
-          >
-            Get Free Quote
-          </Link>
+      <div className="relative max-w-7xl w-11/12 mx-auto">
 
-        </div>
-      </div>
+        {/* Top */}
 
-      <div className="max-w-7xl w-11/12 mx-auto pb-8">
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 py-20">
 
           {/* Company */}
+
           <div>
 
-            <h3 className="text-2xl font-bold text-white mb-6">
-              Sarang Multi Services
-            </h3>
+            <div className="flex items-center gap-3 mb-6">
 
-            <p className="leading-7">
-              We provide professional construction,
-              transportation, manpower supply,
-              taxation, GeM procurement,
-              educational tours and complete business
+              <div className="h-14 w-14 rounded-full bg-primary flex items-center justify-center text-2xl font-bold">
+                SMS
+              </div>
+
+              <div>
+
+                <h2 className="text-2xl font-bold">
+                  Sarang
+                </h2>
+
+                <p className="text-gray-400">
+                  Multi Services
+                </p>
+
+              </div>
+
+            </div>
+
+            <p className="text-gray-400 leading-8">
+              Trusted Government Contractor providing construction,
+              transportation, manpower, consultancy and business
               solutions across India.
             </p>
 
@@ -63,21 +63,21 @@ export default function Footer() {
 
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-600 flex items-center justify-center transition"
+                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition"
               >
                 <FaFacebookF />
               </a>
 
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-pink-600 flex items-center justify-center transition"
+                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition"
               >
                 <FaInstagram />
               </a>
 
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-slate-800 hover:bg-blue-500 flex items-center justify-center transition"
+                className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition"
               >
                 <FaLinkedinIn />
               </a>
@@ -87,90 +87,123 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
+
           <div>
 
-            <h3 className="text-xl font-bold text-white mb-6">
+            <h3 className="text-xl font-bold mb-6">
               Quick Links
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-gray-400">
 
-              {[
-                ["Home", "/"],
-                ["About", "/about"],
-                ["Services", "/services"],
-                ["Gallery", "/gallery"],
-                ["Contact", "/contact"],
-              ].map(([name, path]) => (
+              <li>
+                <Link to="/" className="hover:text-primary transition">
+                  Home
+                </Link>
+              </li>
 
-                <li key={name}>
+              <li>
+                <Link to="/about" className="hover:text-primary transition">
+                  About
+                </Link>
+              </li>
 
-                  <Link
-                    to={path}
-                    className="flex items-center gap-2 hover:text-blue-400 transition"
-                  >
-                    <FaArrowRight className="text-sm" />
-                    {name}
-                  </Link>
+              <li>
+                <Link to="/services" className="hover:text-primary transition">
+                  Services
+                </Link>
+              </li>
 
-                </li>
+              <li>
+                <Link to="/gallery" className="hover:text-primary transition">
+                  Gallery
+                </Link>
+              </li>
 
-              ))}
+              <li>
+                <Link to="/contact" className="hover:text-primary transition">
+                  Contact
+                </Link>
+              </li>
 
             </ul>
 
           </div>
 
           {/* Services */}
+
           <div>
 
-            <h3 className="text-xl font-bold text-white mb-6">
+            <h3 className="text-xl font-bold mb-6">
               Our Services
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-gray-400">
 
               <li>Construction</li>
-              <li>Educational Tours</li>
-              <li>Vehicle Hiring</li>
+
+              <li>Transportation</li>
+
               <li>GST Consultancy</li>
-              <li>GeM Procurement</li>
+
               <li>Manpower Supply</li>
+
+              <li>Educational Tours</li>
+
+              <li>Office Supplies</li>
 
             </ul>
 
           </div>
 
           {/* Contact */}
+
           <div>
 
-            <h3 className="text-xl font-bold text-white mb-6">
+            <h3 className="text-xl font-bold mb-6">
               Contact Info
             </h3>
 
             <div className="space-y-5">
 
               <div className="flex gap-4">
-                <FaPhoneAlt className="text-blue-400 mt-1" />
-                <span>+91 XXXXXXXXXX</span>
-              </div>
 
-              <div className="flex gap-4">
-                <FaWhatsapp className="text-green-500 mt-1" />
-                <span>+91 XXXXXXXXXX</span>
-              </div>
+                <FaPhoneAlt className="text-primary mt-1" />
 
-              <div className="flex gap-4">
-                <FaEnvelope className="text-blue-400 mt-1" />
-                <span>info@sarangmultiservices.com</span>
-              </div>
-
-              <div className="flex gap-4">
-                <FaMapMarkerAlt className="text-red-500 mt-1" />
-                <span>
-                  Your Office Address,
-                  City, State, India
+                <span className="text-gray-400">
+                  +91 XXXXX XXXXX
                 </span>
+
+              </div>
+
+              <div className="flex gap-4">
+
+                <FaEnvelope className="text-primary mt-1" />
+
+                <span className="text-gray-400">
+                  info@sarangmultiservices.com
+                </span>
+
+              </div>
+
+              <div className="flex gap-4">
+
+                <FaWhatsapp className="text-green-500 mt-1" />
+
+                <span className="text-gray-400">
+                  +91 XXXXX XXXXX
+                </span>
+
+              </div>
+
+              <div className="flex gap-4">
+
+                <FaMapMarkerAlt className="text-primary mt-1" />
+
+                <span className="text-gray-400">
+                  Your Office Address
+                </span>
+
               </div>
 
             </div>
@@ -179,17 +212,35 @@ export default function Footer() {
 
         </div>
 
-        <hr className="border-slate-800 my-10" />
+        {/* Bottom */}
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="border-t border-white/10 py-8 flex flex-col md:flex-row justify-between items-center gap-5">
 
-          <p>
+          <p className="text-gray-400 text-center">
             © {year} Sarang Multi Services. All Rights Reserved.
           </p>
 
-          <p className="text-gray-500">
-            Designed & Developed by Sarang Multi Services
-          </p>
+          <button
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            className="
+              h-12
+              w-12
+              rounded-full
+              bg-primary
+              hover:bg-primary-dark
+              flex
+              items-center
+              justify-center
+              transition
+            "
+          >
+            <FaArrowUp />
+          </button>
 
         </div>
 

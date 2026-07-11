@@ -1,32 +1,51 @@
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
+import { useEffect, useRef, useState } from "react";
 
 export default function Counter({
   end,
-  title,
-  suffix = "+",
+  duration = 2000,
+  suffix = "",
 }) {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.4,
-  });
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started.current) return;
+
+        started.current = true;
+
+        let start = 0;
+        const increment = end / (duration / 16);
+
+        const timer = setInterval(() => {
+          start += increment;
+
+          if (start >= end) {
+            setCount(end);
+            clearInterval(timer);
+          } else {
+            setCount(Math.floor(start));
+          }
+        }, 16);
+      },
+      {
+        threshold: 0.4,
+      }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [end, duration]);
 
   return (
-    <div ref={ref}>
-      <h2 className="text-4xl font-bold text-gray-900">
-        {inView && (
-          <CountUp
-            start={0}
-            end={end}
-            duration={2.5}
-          />
-        )}
-        {suffix}
-      </h2>
-
-      <p className="text-gray-600 mt-2">
-        {title}
-      </p>
-    </div>
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
   );
 }

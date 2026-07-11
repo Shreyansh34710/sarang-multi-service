@@ -3,6 +3,9 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 
+import { useEffect, useState } from "react";
+import Loader from "./components/common/Loader";
+
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -13,10 +16,28 @@ import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/common/FloatingButtons";
 import ScrollTop from "./components/common/ScrollTop";
 
+
+
 export default function App() {
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1800);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <Loader />;
+  }
+
   return (
     <>
   <ScrollTop />
+  
 
   <Navbar />
 

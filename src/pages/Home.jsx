@@ -4,16 +4,18 @@ import WhyChooseUs from "../components/home/WhyChooseUs";
 import Services from "../components/home/Services";
 import Testimonials from "../components/home/Testimonials";
 import Contact from "../components/home/Contact";
+import GalleryPreview from "../components/home/GalleryPreview";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About />
-      <WhyChooseUs />
-      <Services />
-      <Testimonials />
-      <Contact />
-    </>
+  <Hero />
+  <About />
+  <WhyChooseUs />
+  <Services />
+  <GalleryPreview />
+  <Testimonials />
+  <Contact />
+</>
   );
 }
