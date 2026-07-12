@@ -108,7 +108,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-4">
 
           <a
-            href="https://wa.me/919999999999"
+            href="https://wa.me/918868803808"
             target="_blank"
             rel="noopener noreferrer"
             className="
@@ -205,7 +205,7 @@ export default function Navbar() {
             ))}
 
             <a
-              href="https://wa.me/919999999999"
+              href="https://wa.me/918868803808"
               target="_blank"
               rel="noopener noreferrer"
               className="

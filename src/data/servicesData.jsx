@@ -68,6 +68,8 @@ export const services = [
       "Tour Guide",
       "Meal Arrangement",
       "Travel Insurance",
+      "Vocational Tour Planner",
+      "Summer & Winter Vacation"
     ],
   },
 
