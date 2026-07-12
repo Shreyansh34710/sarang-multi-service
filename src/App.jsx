@@ -15,6 +15,7 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import FloatingButtons from "./components/common/FloatingButtons";
 import ScrollTop from "./components/common/ScrollTop";
+import { Analytics } from "@vercel/analytics/next"
 
 
 
