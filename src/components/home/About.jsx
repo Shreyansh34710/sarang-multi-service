@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Counter from "../common/Counter";
 
 
+
 import {
   FaCheckCircle,
   FaHardHat,
@@ -73,11 +74,13 @@ export default function About() {
           >
             <div className="overflow-hidden rounded-[32px] shadow-2xl">
 
+
+
               <img
-              src="/images/educational-tour/SarangImage.png"
-              alt="Company"
-              className="rounded-[32px] shadow-2xl"
-            />
+                src="/images/educational-tour/SarangImage.png"
+                alt="Company"
+                className="rounded-[32px] shadow-2xl"
+              />
 
             </div>
 
