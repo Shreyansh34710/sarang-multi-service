@@ -74,10 +74,10 @@ export default function About() {
             <div className="overflow-hidden rounded-[32px] shadow-2xl">
 
               <img
-                src="src/assets/SarangImage.png"
-                alt="Sarang Multi Services"
-                className="w-full h-[600px] object-cover hover:scale-105 transition duration-700"
-              />
+              src="/images/educational-tour/SarangImage.png"
+              alt="Company"
+              className="rounded-[32px] shadow-2xl"
+            />
 
             </div>
 
