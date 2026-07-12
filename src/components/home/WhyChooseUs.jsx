@@ -54,59 +54,59 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-  <section className="relative py-24 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+    <section className="relative py-24 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
 
-    {/* Background */}
+      {/* Background */}
 
-    <div className="absolute -left-24 top-0 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
+      <div className="absolute -left-24 top-0 w-96 h-96 rounded-full bg-primary/5 blur-3xl"></div>
 
-    <div className="absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-blue-500/5 blur-3xl"></div>
+      <div className="absolute -right-24 bottom-0 w-96 h-96 rounded-full bg-blue-500/5 blur-3xl"></div>
 
-    <div className="max-w-7xl w-11/12 mx-auto relative z-10">
+      <div className="max-w-7xl w-11/12 mx-auto relative z-10">
 
-      {/* Heading */}
+        {/* Heading */}
 
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: .8 }}
-        viewport={{ once: true }}
-        className="text-center max-w-3xl mx-auto"
-      >
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: .8 }}
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto"
+        >
 
-        <span className="uppercase tracking-[4px] text-primary font-semibold">
-          Why Choose Us
-        </span>
-
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-5 text-secondary">
-          We Deliver Excellence
-          <span className="text-primary">
-            {" "}In Every Project
+          <span className="uppercase tracking-[4px] text-primary font-semibold">
+            Why Choose Us
           </span>
-        </h2>
 
-        <p className="mt-7 text-muted leading-8 text-lg">
-          Sarang Multi Services has earned the trust of
-          government departments, educational institutions
-          and private organizations through consistent quality,
-          transparency and timely project execution.
-        </p>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mt-5 text-secondary">
+            We Deliver Excellence
+            <span className="text-primary">
+              {" "}In Every Project
+            </span>
+          </h2>
 
-      </motion.div>
+          <p className="mt-7 text-muted leading-8 text-lg">
+            Sarang Multi Services has earned the trust of
+            government departments, educational institutions
+            and private organizations through consistent quality,
+            transparency and timely project execution.
+          </p>
 
-      {/* Cards */}
+        </motion.div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
+        {/* Cards */}
 
-        {reasons.map((item, index) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20">
 
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * .12 }}
-            viewport={{ once: true }}
-            className="
+          {reasons.map((item, index) => (
+
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * .12 }}
+              viewport={{ once: true }}
+              className="
               group
               bg-white
               rounded-[30px]
@@ -120,10 +120,10 @@ export default function WhyChooseUs() {
               transition-all
               duration-500
             "
-          >
+            >
 
-            <div
-              className="
+              <div
+                className="
                 h-16
                 w-16
                 rounded-2xl
@@ -138,32 +138,32 @@ export default function WhyChooseUs() {
                 transition-all
                 duration-300
               "
-            >
-              {item.icon}
-            </div>
+              >
+                {item.icon}
+              </div>
 
-            <h3 className="text-2xl font-bold mt-7 text-secondary">
-              {item.title}
-            </h3>
+              <h3 className="text-2xl font-bold mt-7 text-secondary">
+                {item.title}
+              </h3>
 
-            <p className="mt-5 text-muted leading-8">
-              {item.description}
-            </p>
+              <p className="mt-5 text-muted leading-8">
+                {item.description}
+              </p>
 
-          </motion.div>
+            </motion.div>
 
-        ))}
+          ))}
 
-      </div>
+        </div>
 
-      {/* CTA */}
+        {/* CTA */}
 
-      <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: .8 }}
-        viewport={{ once: true }}
-        className="
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: .8 }}
+          viewport={{ once: true }}
+          className="
           mt-24
           rounded-[32px]
           bg-gradient-to-r
@@ -175,22 +175,22 @@ export default function WhyChooseUs() {
           text-white
           shadow-2xl
         "
-      >
+        >
 
-        <h2 className="text-4xl font-bold">
-          Ready To Work With Us?
-        </h2>
+          <h2 className="text-4xl font-bold">
+            Ready To Work With Us?
+          </h2>
 
-        <p className="mt-6 max-w-3xl mx-auto leading-8 text-white/90">
-          Whether you need construction, manpower,
-          transportation, GST consultancy or complete
-          project execution, our experienced team is
-          ready to help.
-        </p>
+          <p className="mt-6 max-w-3xl mx-auto leading-8 text-white/90">
+            Whether you need construction, manpower,
+            transportation, GST consultancy or complete
+            project execution, our experienced team is
+            ready to help.
+          </p>
 
-        <Link
-          to="/contact"
-          className="
+          <Link
+            to="/contact"
+            className="
             inline-flex
             items-center
             gap-3
@@ -205,16 +205,17 @@ export default function WhyChooseUs() {
             transition-all
             duration-300
           "
-        >
-          Get Free Quote
+          >
+            Get Free Quote
 
-          <FaArrowRight />
+            <FaArrowRight />
 
-        </Link>
+          </Link>
 
-      </motion.div>
+        </motion.div>
 
-    </div>
+      </div>
 
-  </section>
-)};
+    </section>
+  )
+};

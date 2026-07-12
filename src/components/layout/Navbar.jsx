@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
+import SMSLogo from "../../assets/logo/SMSLogo.png";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -28,11 +29,10 @@ export default function Navbar() {
   return (
     <header
       data-aos="fade-down"
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-xl border-b border-gray-200 py-3"
-          : "bg-transparent py-5"
-      }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled
+        ? "bg-white/80 backdrop-blur-xl shadow-xl border-b border-gray-200 py-3"
+        : "bg-transparent py-5"
+        }`}
     >
       <div className="max-w-7xl w-11/12 mx-auto flex items-center justify-between">
 
@@ -44,25 +44,18 @@ export default function Navbar() {
         >
           <div
             className="
-              h-14
-              w-14
-              rounded-2xl
-              bg-gradient-to-br
-              from-primary
-              to-primary-dark
-              text-white
-              flex
-              items-center
-              justify-center
-              font-extrabold
-              text-xl
-              shadow-xl
-              hover:rotate-6
-              transition-all
-              duration-300
-            "
+    h-14
+    w-14
+    rounded-2xl
+    overflow-hidden
+    shadow-xl
+  "
           >
-            SMS
+            <img
+              src={SMSLogo}
+              alt="Sarang Multi Services"
+              className="w-full h-full object-contain"
+            />
           </div>
 
           <div>
@@ -86,10 +79,9 @@ export default function Navbar() {
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `group relative font-semibold transition-all duration-300 ${
-                  isActive
-                    ? "text-primary"
-                    : "text-gray-700 hover:text-primary"
+                `group relative font-semibold transition-all duration-300 ${isActive
+                  ? "text-primary"
+                  : "text-gray-700 hover:text-primary"
                 }`
               }
             >
@@ -98,11 +90,10 @@ export default function Navbar() {
                   {item.name}
 
                   <span
-                    className={`absolute left-0 -bottom-2 h-[2px] bg-primary transition-all duration-300 ${
-                      isActive
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    }`}
+                    className={`absolute left-0 -bottom-2 h-[2px] bg-primary transition-all duration-300 ${isActive
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                      }`}
                   />
                 </>
               )}
@@ -186,11 +177,10 @@ export default function Navbar() {
       {/* Mobile Menu */}
 
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-500 ${
-          menuOpen
-            ? "max-h-[500px]"
-            : "max-h-0"
-        }`}
+        className={`lg:hidden overflow-hidden transition-all duration-500 ${menuOpen
+          ? "max-h-[500px]"
+          : "max-h-0"
+          }`}
       >
         <div className="bg-white rounded-b-3xl shadow-2xl">
 
@@ -203,10 +193,9 @@ export default function Navbar() {
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `py-3 px-3 rounded-xl transition-all ${
-                    isActive
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "text-gray-700 hover:bg-gray-100"
+                  `py-3 px-3 rounded-xl transition-all ${isActive
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-gray-700 hover:bg-gray-100"
                   }`
                 }
               >

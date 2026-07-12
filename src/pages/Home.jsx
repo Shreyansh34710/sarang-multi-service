@@ -9,13 +9,13 @@ import GalleryPreview from "../components/home/GalleryPreview";
 export default function Home() {
   return (
     <>
-  <Hero />
-  <About />
-  <WhyChooseUs />
-  <Services />
-  <GalleryPreview />
-  <Testimonials />
-  <Contact />
-</>
+      <Hero />
+      <About />
+      <WhyChooseUs />
+      <Services />
+      <GalleryPreview />
+      <Testimonials />
+      <Contact />
+    </>
   );
 }

@@ -1,52 +1,51 @@
 export default function SectionHeading({
 
-title,
+    title,
 
-subtitle,
+    subtitle,
 
-label,
+    label,
 
-center=true,
+    center = true,
 
-}){
+}) {
 
-return(
+    return (
 
-<div
-className={`max-w-3xl mb-16 ${
-center
-?
-"text-center mx-auto"
-:
-""
-}`}>
+        <div
+            className={`max-w-3xl mb-16 ${center
+                    ?
+                    "text-center mx-auto"
+                    :
+                    ""
+                }`}>
 
-<span
-className="uppercase tracking-[4px] text-primary font-semibold"
->
+            <span
+                className="uppercase tracking-[4px] text-primary font-semibold"
+            >
 
-{label}
+                {label}
 
-</span>
+            </span>
 
-<h2
-className="text-4xl md:text-5xl font-bold mt-4"
->
+            <h2
+                className="text-4xl md:text-5xl font-bold mt-4"
+            >
 
-{title}
+                {title}
 
-</h2>
+            </h2>
 
-<p
-className="mt-6 text-gray-600 leading-8"
->
+            <p
+                className="mt-6 text-gray-600 leading-8"
+            >
 
-{subtitle}
+                {subtitle}
 
-</p>
+            </p>
 
-</div>
+        </div>
 
-)
+    )
 
 }

@@ -6,9 +6,8 @@ export default function SectionTitle({
 }) {
   return (
     <div
-      className={`mb-16 ${
-        center ? "text-center mx-auto max-w-3xl" : ""
-      }`}
+      className={`mb-16 ${center ? "text-center mx-auto max-w-3xl" : ""
+        }`}
     >
       {subtitle && (
         <span className="text-orange-600 uppercase tracking-widest font-semibold">

@@ -41,7 +41,7 @@ export default function About() {
       <section className="relative h-[65vh] flex items-center justify-center overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800"
+          src="/images/educational-tour/6.jpeg"
           alt="About Banner"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -96,7 +96,7 @@ export default function About() {
           >
 
             <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200"
+              src="/images/educational-tour/4.jpeg"
               alt="Company"
               className="rounded-[32px] shadow-2xl"
             />
@@ -154,7 +154,7 @@ export default function About() {
         </div>
 
       </section>
-            {/* ===========================
+      {/* ===========================
           Mission • Vision
       =========================== */}
 
@@ -360,7 +360,7 @@ export default function About() {
         </div>
 
       </section>
-            {/* ===========================
+      {/* ===========================
           Company Statistics
       =========================== */}
 

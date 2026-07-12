@@ -16,24 +16,23 @@ export default function Gallery() {
   const [active, setActive] = useState("All");
   const [selected, setSelected] = useState(null);
 
- const galleryData = services.flatMap((service) =>
-  service.gallery.map((image, index) => ({
-    id: `${service.id}-${index}`,
-    image,
-    title: service.title,
-    category: service.category,
-    slug: service.slug,
-  }))
-);
-
-const images =
-  active === "All"
-    ? galleryData
-    : galleryData.filter(
+  const galleryData = services.flatMap((service) =>
+    (service.gallery ?? []).map((image, index) => ({
+      id: `${service.id}-${index}`,
+      image,
+      title: service.title,
+      category: service.category,
+      slug: service.slug,
+    }))
+  );
+  const images =
+    active === "All"
+      ? galleryData
+      : galleryData.filter(
         (item) => item.category === active
       );
 
-      
+
   return (
     <>
       {/* Hero */}
@@ -41,7 +40,7 @@ const images =
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800"
+          src="/images/educational-tour/8.jpeg"
           alt="Gallery"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -90,10 +89,9 @@ const images =
                 className={`
                   px-6 py-3 rounded-full font-medium
                   transition-all duration-300
-                  ${
-                    active === item
-                      ? "bg-primary text-white shadow-xl"
-                      : "bg-white shadow hover:bg-primary hover:text-white"
+                  ${active === item
+                    ? "bg-primary text-white shadow-xl"
+                    : "bg-white shadow hover:bg-primary hover:text-white"
                   }
                 `}
               >

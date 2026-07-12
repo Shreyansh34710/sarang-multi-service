@@ -51,7 +51,7 @@ export default function Contact() {
       <section className="relative h-[55vh] overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800"
+          src="/images/educational-tour/9.jpeg"
           alt="Contact"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -125,7 +125,7 @@ export default function Contact() {
 
               <p className="text-gray-600 mt-4">
 
-                +91 XXXXX XXXXX
+                +91 8868803808
 
               </p>
 
@@ -167,7 +167,7 @@ export default function Contact() {
 
               <p className="text-gray-600 mt-4">
 
-                Add Your Office Address Here
+                HC 339 GANGANAGAR MEERUT
 
               </p>
 
@@ -188,12 +188,7 @@ export default function Contact() {
 
               <p className="text-gray-600 mt-4">
 
-                Monday – Saturday
-
-                <br />
-
-                9:00 AM – 6:00 PM
-
+                24×7
               </p>
 
             </motion.div>
@@ -204,7 +199,7 @@ export default function Contact() {
 
       </section>
 
-            {/* ================= CONTACT FORM ================= */}
+      {/* ================= CONTACT FORM ================= */}
 
       <section className="py-24 bg-slate-50">
 
@@ -263,7 +258,7 @@ export default function Contact() {
 
                     <p className="text-gray-600 mt-2">
 
-                      Available Monday to Saturday
+                      Available 24×7
 
                     </p>
 
@@ -315,11 +310,7 @@ export default function Contact() {
 
                     <p className="text-gray-600 mt-2">
 
-                      Monday – Saturday
-
-                      <br />
-
-                      9:00 AM – 6:00 PM
+                      24×7
 
                     </p>
 
@@ -471,7 +462,7 @@ export default function Contact() {
 
       </section>
 
-            {/* ================= GOOGLE MAP ================= */}
+      {/* ================= GOOGLE MAP ================= */}
 
       <section className="py-24 bg-white">
 
@@ -517,14 +508,15 @@ export default function Contact() {
           >
 
             <iframe
-              title="Google Map"
-              src="https://www.google.com/maps/embed?pb="
+              title="Sarang Multi Services Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3489.385277268755!2d77.75561097542845!3d29.0055816754631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390c7adac777fbd9%3A0xd988f9b3d84db418!2sI-339%2C%20I-Pocket%2C%20Ganga%20Nagar%2C%20Meerut%2C%20Uttar%20Pradesh%20250001!5e0!3m2!1sen!2sin!4v1783843724356!5m2!1sen!2sin"
               width="100%"
               height="500"
-              loading="lazy"
+              style={{ border: 0 }}
               allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="w-full rounded-[30px] shadow-2xl"
             />
 
           </motion.div>
@@ -572,7 +564,7 @@ export default function Contact() {
             <div className="flex flex-wrap justify-center gap-6 mt-12">
 
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="tel:+918868803808"
                 className="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:scale-105 transition duration-300"
               >
 
@@ -583,7 +575,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://wa.me/91XXXXXXXXXX"
+                href="https://wa.me/918868803808"
                 target="_blank"
                 rel="noreferrer"
                 className="border-2 border-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-primary transition duration-300"

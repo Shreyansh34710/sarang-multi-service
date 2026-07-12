@@ -36,23 +36,23 @@ export default function App() {
 
   return (
     <>
-  <ScrollTop />
-  
+      <ScrollTop />
 
-  <Navbar />
 
-  <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/about" element={<About />} />
-    <Route path="/services" element={<Services />} />
-    <Route path="/services/:slug" element={<ServiceDetails />} />
-    <Route path="/gallery" element={<Gallery />} />
-    <Route path="/contact" element={<Contact />} />
-    <Route path="*" element={<NotFound />} />
-  </Routes>
+      <Navbar />
 
-  <Footer />
-  <FloatingButtons />
-</>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServiceDetails />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+
+      <Footer />
+      <FloatingButtons />
+    </>
   );
 }

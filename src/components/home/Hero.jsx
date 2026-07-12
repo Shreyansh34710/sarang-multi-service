@@ -11,23 +11,32 @@ import Counter from "../common/Counter";
 export default function Hero() {
   const stats = [
     {
-      number: "15+",
-      title: "Years Experience",
+      number: "Exposure Vists",
+      title: "  For five days",
       icon: <FaAward className="text-primary text-2xl" />,
     },
     {
-      number: "250+",
-      title: "Projects Completed",
+      number: "Construction And Reparing",
+      title: "Of Bulidings",
       icon: <FaBuilding className="text-primary text-2xl" />,
     },
     {
-      number: "500+",
-      title: "Satisfied Clients",
+      number: "Tax Filling",
+      title: "ITR ,GST etc",
       icon: <FaUsers className="text-primary text-2xl" />,
     },
     {
-      number: "24/7",
-      title: "Customer Support",
+      number: "Supply Of Office Equipments",
+      title: "Furniture And Stationary",
+      icon: <FaClipboardCheck className="text-primary text-2xl" />,
+    },
+    {
+      number: "Man Power Supply",
+      title: "Supply Of Resource Person/Workers",
+      icon: <FaBuilding className="text-primary text-2xl" />,
+    }, {
+      number: "Food Material Supply",
+      title: "Trading and distribution Of Food Items",
       icon: <FaClipboardCheck className="text-primary text-2xl" />,
     },
   ];
@@ -94,23 +103,23 @@ export default function Hero() {
           <div className="grid grid-cols-2 gap-6">
 
             {stats.map((item, index) => (
-  <div
-    key={index}
-    className="bg-white rounded-3xl p-8 shadow-2xl hover:-translate-y-2 transition duration-300"
-  >
-    <div className="mb-5">
-      {item.icon}
-    </div>
+              <div
+                key={index}
+                className="bg-white rounded-3xl  p-4 shadow-2xl hover:-translate-y-2 transition duration-300"
+              >
+                <div className="mb-2">
+                  {item.icon}
+                </div>
 
-    <h2 className="text-4xl font-bold text-gray-900">
-      {item.number}
-    </h2>
+                <h2 className="text-2xl font-bold text-gray-900">
+                  {item.number}
+                </h2>
 
-    <p className="text-gray-600 mt-2">
-      {item.title}
-    </p>
-  </div>
-))}
+                <p className="text-gray-600 mt-2">
+                  {item.title}
+                </p>
+              </div>
+            ))}
 
           </div>
 

@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
-      <Toaster position="top-right" />
+        <Toaster position="top-right" />
         <App />
       </BrowserRouter>
     </HelmetProvider>

@@ -74,7 +74,7 @@ export default function About() {
             <div className="overflow-hidden rounded-[32px] shadow-2xl">
 
               <img
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400"
+                src="src/assets/SarangImage.png"
                 alt="Sarang Multi Services"
                 className="w-full h-[600px] object-cover hover:scale-105 transition duration-700"
               />
@@ -100,8 +100,8 @@ export default function About() {
             >
 
               <h2 className="text-5xl font-bold text-primary">
-  <Counter end={15} suffix="+" />
-</h2>
+                <Counter end={15} suffix="+" />
+              </h2>
 
               <p className="mt-2 text-gray-600">
                 Years Of Excellence
@@ -175,7 +175,7 @@ export default function About() {
               </Link>
 
             </div>
-                      </motion.div>
+          </motion.div>
 
         </div>
 
@@ -192,8 +192,8 @@ export default function About() {
         >
           <div className="bg-white rounded-3xl shadow-xl p-8 text-center hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
             <h3 className="text-5xl font-bold text-primary">
-  <Counter end={15} suffix="+" />
-</h3>
+              <Counter end={15} suffix="+" />
+            </h3>
             <p className="mt-3 text-gray-600">
               Years Experience
             </p>
@@ -309,7 +309,7 @@ export default function About() {
           </div>
 
         </div>
-                {/* =========================
+        {/* =========================
             Bottom CTA
         ========================== */}
 

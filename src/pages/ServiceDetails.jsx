@@ -181,10 +181,10 @@ export default function ServiceDetails() {
         <div className="max-w-7xl w-11/12 mx-auto">
 
           <motion.div
-            initial={{ opacity:0,y:50 }}
-            whileInView={{ opacity:1,y:0 }}
-            viewport={{ once:true }}
-            transition={{ duration:.8 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: .8 }}
             className="grid lg:grid-cols-2 gap-20 items-center"
           >
 
@@ -240,7 +240,7 @@ export default function ServiceDetails() {
 
       </section>
 
-            {/* ================= FEATURES ================= */}
+      {/* ================= FEATURES ================= */}
 
       <section className="py-24 bg-slate-50">
 
@@ -483,7 +483,7 @@ export default function ServiceDetails() {
 
       </AnimatePresence>
 
-            {/* ================= BENEFITS ================= */}
+      {/* ================= BENEFITS ================= */}
 
       <section className="py-24 bg-slate-50">
 
@@ -659,7 +659,7 @@ export default function ServiceDetails() {
 
       </section>
 
-            {/* ================= FAQ ================= */}
+      {/* ================= FAQ ================= */}
 
       <section className="py-24 bg-slate-50">
 

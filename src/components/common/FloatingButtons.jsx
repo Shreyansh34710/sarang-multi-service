@@ -31,7 +31,7 @@ export default function FloatingButtons() {
       {/* WhatsApp */}
 
       <a
-        href="https://wa.me/919999999999"
+        href="https://wa.me/918868803808"
         target="_blank"
         rel="noreferrer"
         className="
@@ -60,7 +60,7 @@ export default function FloatingButtons() {
       {/* Call */}
 
       <a
-        href="tel:+919999999999"
+        href="tel:+919969903808"
         className="
           fixed
           bottom-28

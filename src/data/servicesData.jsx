@@ -36,14 +36,7 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400",
 
-    gallery: [
-      "/images/construction/1.jpg",
-      "/images/construction/2.jpg",
-      "/images/construction/3.jpg",
-      "/images/construction/4.jpg",
-      "/images/construction/5.jpg",
-      "/images/construction/6.jpg",
-    ],
+    gallery: [],
 
     short:
       "Professional civil construction, renovation and maintenance services.",
@@ -85,15 +78,22 @@ export const services = [
     icon: <FaSchool />,
 
     hero:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1400",
+      "/images/educational-tour/2.jpeg",
 
     gallery: [
-      "/images/educational-tour/1.jpg",
-      "/images/educational-tour/2.jpg",
-      "/images/educational-tour/3.jpg",
-      "/images/educational-tour/4.jpg",
-      "/images/educational-tour/5.jpg",
-      "/images/educational-tour/6.jpg",
+      "/images/educational-tour/3.jpeg",
+      "/images/educational-tour/1.jpeg",
+      "/images/educational-tour/2.jpeg",
+      "/images/educational-tour/4.jpeg",
+      "/images/educational-tour/5.jpeg",
+      "/images/educational-tour/6.jpeg",
+      "/images/educational-tour/7.jpeg",
+      "/images/educational-tour/8.jpeg",
+      "/images/educational-tour/9.jpeg",
+      "/images/educational-tour/10.jpeg",
+      "/images/educational-tour/11.jpeg",
+      "/images/educational-tour/12.jpeg",
+      "/images/educational-tour/13.jpeg",
     ],
 
     short:
@@ -113,7 +113,7 @@ export const services = [
       "Travel Insurance",
     ],
   },
-    {
+  {
     id: 3,
 
     category: "Transportation",
@@ -135,15 +135,15 @@ export const services = [
     icon: <FaBus />,
 
     hero:
-      "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1400",
+      "/images/vehicle/3.jpeg",
 
     gallery: [
-      "/images/vehicle/1.jpg",
-      "/images/vehicle/2.jpg",
-      "/images/vehicle/3.jpg",
-      "/images/vehicle/4.jpg",
-      "/images/vehicle/5.jpg",
-      "/images/vehicle/6.jpg",
+      "/images/vehicle/1.jpeg",
+      "/images/vehicle/2.jpeg",
+      "/images/vehicle/3.jpeg",
+      "/images/vehicle/4.jpeg",
+      // "/images/vehicle/5.jpeg",
+      // "/images/vehicle/6.jpeg",
     ],
 
     short:
@@ -188,14 +188,7 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400",
 
-    gallery: [
-      "/images/gem/1.jpg",
-      "/images/gem/2.jpg",
-      "/images/gem/3.jpg",
-      "/images/gem/4.jpg",
-      "/images/gem/5.jpg",
-      "/images/gem/6.jpg",
-    ],
+    gallery: [],
 
     short:
       "Government e-Marketplace procurement and tender solutions.",
@@ -237,14 +230,7 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400",
 
-    gallery: [
-      "/images/gst/1.jpg",
-      "/images/gst/2.jpg",
-      "/images/gst/3.jpg",
-      "/images/gst/4.jpg",
-      "/images/gst/5.jpg",
-      "/images/gst/6.jpg",
-    ],
+    gallery: [],
 
     short:
       "Professional GST filing, taxation and income tax consultancy.",
@@ -260,7 +246,7 @@ export const services = [
       "Tax Consultancy",
       "Business Registration",
     ],
-  },  {
+  }, {
     id: 6,
 
     category: "Office",
@@ -284,14 +270,8 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400",
 
-    gallery: [
-      "/images/office/1.jpg",
-      "/images/office/2.jpg",
-      "/images/office/3.jpg",
-      "/images/office/4.jpg",
-      "/images/office/5.jpg",
-      "/images/office/6.jpg",
-    ],
+    gallery: [],
+
 
     short:
       "Supply of office furniture, stationery, electronics and equipment.",
@@ -335,14 +315,7 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400",
 
-    gallery: [
-      "/images/manpower/1.jpg",
-      "/images/manpower/2.jpg",
-      "/images/manpower/3.jpg",
-      "/images/manpower/4.jpg",
-      "/images/manpower/5.jpg",
-      "/images/manpower/6.jpg",
-    ],
+    gallery: [],
 
     short:
       "Professional manpower and staffing solutions.",
@@ -384,15 +357,28 @@ export const services = [
     icon: <FaCalendarAlt />,
 
     hero:
-      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1400",
+      "/images/event-management/15.jpeg",
 
     gallery: [
-      "/images/event-management/1.jpg",
-      "/images/event-management/2.jpg",
-      "/images/event-management/3.jpg",
-      "/images/event-management/4.jpg",
-      "/images/event-management/5.jpg",
-      "/images/event-management/6.jpg",
+      "/images/event-management/4.jpeg",
+      "/images/event-management/2.jpeg",
+      "/images/event-management/3.jpeg",
+      "/images/event-management/1.jpeg",
+      "/images/event-management/5.jpeg",
+      "/images/event-management/6.jpeg",
+      "/images/event-management/7.jpeg",
+      "/images/event-management/8.jpeg",
+      "/images/event-management/9.jpeg",
+      "/images/event-management/10.jpeg",
+      "/images/event-management/11.jpeg",
+      "/images/event-management/12.jpeg",
+      "/images/event-management/13.jpeg",
+      "/images/event-management/14.jpeg",
+      "/images/event-management/15.jpeg",
+      "/images/event-management/16.jpeg",
+      "/images/event-management/17.jpeg",
+      "/images/event-management/18.jpeg",
+      "/images/event-management/19.jpeg",
     ],
 
     short:
@@ -411,7 +397,7 @@ export const services = [
       "Catering",
       "Event Coordination",
     ],
-  },  {
+  }, {
     id: 9,
 
     category: "Supply",
@@ -435,14 +421,8 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1400",
 
-    gallery: [
-      "/images/material-supply/1.jpg",
-      "/images/material-supply/2.jpg",
-      "/images/material-supply/3.jpg",
-      "/images/material-supply/4.jpg",
-      "/images/material-supply/5.jpg",
-      "/images/material-supply/6.jpg",
-    ],
+    gallery: [],
+
 
     short:
       "Industrial, electrical and construction material supply.",
@@ -486,14 +466,8 @@ export const services = [
     hero:
       "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1400",
 
-    gallery: [
-      "/images/engineering/1.jpg",
-      "/images/engineering/2.jpg",
-      "/images/engineering/3.jpg",
-      "/images/engineering/4.jpg",
-      "/images/engineering/5.jpg",
-      "/images/engineering/6.jpg",
-    ],
+    gallery: [],
+
 
     short:
       "Engineering consultancy and technical project execution.",

@@ -5,13 +5,16 @@ import { services } from "../../data/servicesData";
 
 export default function GalleryPreview() {
 
-  const galleryImages = services.map((service) => ({
-    id: service.id,
-    title: service.title,
-    image: service.gallery[0],
-    slug: service.slug,
-    category: service.category,
-  }));
+  const galleryImages = services
+    .filter((service) => service.gallery?.length > 0)
+    .map((service) => ({
+      id: service.id,
+      title: service.title,
+      image: service.gallery[0],
+      slug: service.slug,
+      category: service.category,
+    }));
+
 
   return (
     <section className="py-24 bg-gradient-to-b from-white to-slate-50">

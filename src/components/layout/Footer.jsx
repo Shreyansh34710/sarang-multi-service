@@ -10,6 +10,7 @@ import {
 } from "react-icons/fa";
 
 import { Link } from "react-router-dom";
+import SMSLogo from "../../assets/logo/SMSLogo.png";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -35,8 +36,12 @@ export default function Footer() {
 
             <div className="flex items-center gap-3 mb-6">
 
-              <div className="h-14 w-14 rounded-full bg-primary flex items-center justify-center text-2xl font-bold">
-                SMS
+              <div className="h-16 w-16 rounded-full bg-white p-2 flex items-center justify-center shadow-lg">
+                <img
+                  src={SMSLogo}
+                  alt="Sarang Multi Services"
+                  className="w-full h-full object-contain rounded-full"
+                />
               </div>
 
               <div>
@@ -171,7 +176,7 @@ export default function Footer() {
                 <FaPhoneAlt className="text-primary mt-1" />
 
                 <span className="text-gray-400">
-                  +91 XXXXX XXXXX
+                  +91 8868803808
                 </span>
 
               </div>
@@ -181,7 +186,7 @@ export default function Footer() {
                 <FaEnvelope className="text-primary mt-1" />
 
                 <span className="text-gray-400">
-                  info@sarangmultiservices.com
+                  mjsgroup11@gmail.com
                 </span>
 
               </div>
@@ -191,7 +196,7 @@ export default function Footer() {
                 <FaWhatsapp className="text-green-500 mt-1" />
 
                 <span className="text-gray-400">
-                  +91 XXXXX XXXXX
+                  +91 8868803808
                 </span>
 
               </div>
@@ -201,7 +206,7 @@ export default function Footer() {
                 <FaMapMarkerAlt className="text-primary mt-1" />
 
                 <span className="text-gray-400">
-                  Your Office Address
+                  HC 339 GANGANAGAR MEERUT
                 </span>
 
               </div>

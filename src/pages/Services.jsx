@@ -14,7 +14,7 @@ export default function Services() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800"
+          src="/images/event-management/19.jpeg"
           alt="Services"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -22,9 +22,9 @@ export default function Services() {
         <div className="absolute inset-0 bg-slate-950/70"></div>
 
         <motion.div
-          initial={{ opacity:0,y:50 }}
-          animate={{ opacity:1,y:0 }}
-          transition={{ duration:.8 }}
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: .8 }}
           className="relative z-10 text-center max-w-4xl w-11/12"
         >
 
@@ -91,14 +91,14 @@ export default function Services() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            {services.map((service,index)=>(
+            {services.map((service, index) => (
 
               <motion.div
                 key={service.slug}
-                initial={{opacity:0,y:60}}
-                whileInView={{opacity:1,y:0}}
-                viewport={{once:true}}
-                transition={{delay:index*.1}}
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * .1 }}
                 className="
                   group
                   bg-white
@@ -144,7 +144,7 @@ export default function Services() {
                   >
                     Learn More
 
-                    <FaArrowRight/>
+                    <FaArrowRight />
 
                   </Link>
 
@@ -159,7 +159,7 @@ export default function Services() {
         </div>
 
       </section>
-            {/* =========================
+      {/* =========================
           Our Working Process
       ========================= */}
 
@@ -416,7 +416,7 @@ export default function Services() {
         </div>
 
       </section>
-            {/* =========================
+      {/* =========================
           Call To Action
       ========================= */}
 

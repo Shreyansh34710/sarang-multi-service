@@ -4,22 +4,22 @@ import { FaStar, FaQuoteLeft, FaUserCircle } from "react-icons/fa";
 const testimonials = [
   {
     id: 1,
-    name: "Public Works Department",
-    designation: "Government Client",
+    name: "Shri Anil Kumar",
+    designation: "Regional Employment Ofiice Saharanpur",
     feedback:
       "Sarang Multi Services completed our infrastructure project with excellent quality and within the committed timeline. Their professionalism and dedication were highly impressive.",
   },
   {
     id: 2,
-    name: "ABC Public School",
-    designation: "Educational Institution",
+    name: "Shri Rajes Srivas",
+    designation: "DIOS Office Muzaffarnagar UP",
     feedback:
       "The educational tour organized by their team was safe, well-planned, and highly informative. Students and staff had a wonderful experience.",
   },
   {
     id: 3,
-    name: "Private Business Client",
-    designation: "Corporate Client",
+    name: "Shri Nitesh Kumar",
+    designation: "Zila Alpsankhyak kalyan Office",
     feedback:
       "Their GST consultancy and office supply services saved us both time and money. We strongly recommend Sarang Multi Services.",
   },
