@@ -9,68 +9,25 @@ import {
   FaSchool,
   FaTruck,
   FaHardHat,
+  FaUtensils,
 } from "react-icons/fa";
 
 export const services = [
   {
     id: 1,
 
-    category: "Construction",
+    category: "Exposure Visit",
 
-    slug: "construction-maintenance",
+    slug: "Exposure Visit",
 
-    title: "Construction & Maintenance",
+    title: "Exposure Visit",
 
-    seoTitle: "Construction & Maintenance Services",
-
-    seoDescription:
-      "Professional construction, renovation and maintenance services across India.",
-
-    heroTitle: "Construction & Maintenance",
-
-    heroSubtitle:
-      "Reliable construction solutions delivered with quality and professionalism.",
-
-    icon: <FaBuilding />,
-
-    hero:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400",
-
-    gallery: [],
-
-    short:
-      "Professional civil construction, renovation and maintenance services.",
-
-    description:
-      "Sarang Multi Services provides complete construction and maintenance solutions for government departments, schools, colleges, hospitals and private organizations. Our experienced engineers ensure quality workmanship, timely completion and cost-effective execution.",
-
-    features: [
-      "Civil Construction",
-      "Building Renovation",
-      "Interior Works",
-      "Painting",
-      "Waterproofing",
-      "Electrical Maintenance",
-      "Plumbing",
-      "Structural Repairs",
-    ],
-  },
-
-  {
-    id: 2,
-
-    category: "Education",
-
-    slug: "educational-tour",
-
-    title: "Educational Tours",
-
-    seoTitle: "Educational Tour Services",
+    seoTitle: "Exposure Visit Services",
 
     seoDescription:
-      "Educational tours, industrial visits and student travel management across India.",
+      "Exposure Visit, industrial visits and student travel management across India.",
 
-    heroTitle: "Educational Tours",
+    heroTitle: "Exposure Visit",
 
     heroSubtitle:
       "Safe, memorable and professionally managed educational journeys.",
@@ -113,8 +70,228 @@ export const services = [
       "Travel Insurance",
     ],
   },
+
   {
+    id: 2,
+
+    category: "Construction",
+
+    slug: "construction-maintenance",
+
+    title: "Construction & Maintenance",
+
+    seoTitle: "Construction & Maintenance Services",
+
+    seoDescription:
+      "Professional construction, renovation and maintenance services across India.",
+
+    heroTitle: "Construction & Maintenance",
+
+    heroSubtitle:
+      "Reliable construction solutions delivered with quality and professionalism.",
+
+    icon: <FaBuilding />,
+
+    hero:
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400",
+
+    gallery: [],
+
+    short:
+      "Professional civil construction, renovation and maintenance services.",
+
+    description:
+      "Sarang Multi Services provides complete construction and maintenance solutions for government departments, schools, colleges, hospitals and private organizations. Our experienced engineers ensure quality workmanship, timely completion and cost-effective execution.",
+
+    features: [
+      "Civil Construction",
+      "Building Renovation",
+      "Interior Works",
+      "Painting",
+      "Waterproofing",
+      "Electrical Maintenance",
+      "Plumbing",
+      "Structural Repairs",
+    ],
+  },
+{
     id: 3,
+
+    category: "Consultancy",
+
+    slug: "gst-itr",
+
+    title: "GST & ITR Consultancy",
+
+    seoTitle: "GST & Income Tax Consultancy",
+
+    seoDescription:
+      "GST registration, GST filing, ITR filing and accounting consultancy.",
+
+    heroTitle: "GST & ITR Consultancy",
+
+    heroSubtitle:
+      "Reliable taxation and financial consultancy for businesses.",
+
+    icon: <FaFileInvoiceDollar />,
+
+    hero:
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400",
+
+    gallery: [],
+
+    short:
+      "Professional GST filing, taxation and income tax consultancy.",
+
+    description:
+      "We provide GST registration, GST filing, income tax return filing, bookkeeping and financial consultancy for individuals and businesses.",
+
+    features: [
+      "GST Registration",
+      "GST Return",
+      "ITR Filing",
+      "Accounting",
+      "Tax Consultancy",
+      "Business Registration",
+    ],
+  }, {
+    id: 4,
+
+    category: "Supply",
+
+    slug: "material-supply",
+
+    title: "Material Supply",
+
+    seoTitle: "Industrial & Construction Material Supply",
+
+    seoDescription:
+      "Supply of industrial, electrical and construction materials for government and private projects.",
+
+    heroTitle: "Material Supply",
+
+    heroSubtitle:
+      "Supplying quality materials for every project requirement.",
+
+    icon: <FaTruck />,
+
+    hero:
+      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1400",
+
+    gallery: [],
+
+
+    short:
+      "Industrial, electrical and construction material supply.",
+
+    description:
+      "We supply high-quality industrial products, electrical materials, construction items and government-approved products to institutions, industries and infrastructure projects across India.",
+
+    features: [
+      "Electrical Materials",
+      "Steel & Iron",
+      "Cement Supply",
+      "Industrial Products",
+      "Safety Equipment",
+      "Hardware Items",
+      "Construction Materials",
+      "Government Approved Products",
+    ],
+  },
+{
+    id: 5,
+
+    category: "Manpower",
+
+    slug: "manpower",
+
+    title: "Manpower Supply",
+
+    seoTitle: "Professional Manpower Supply Services",
+
+    seoDescription:
+      "Skilled and unskilled manpower solutions across India.",
+
+    heroTitle: "Professional Manpower Supply",
+
+    heroSubtitle:
+      "Reliable workforce solutions for every industry.",
+
+    icon: <FaUsers />,
+
+    hero:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400",
+
+    gallery: [],
+
+    short:
+      "Professional manpower and staffing solutions.",
+
+    description:
+      "We provide skilled and unskilled manpower for government departments, industries, educational institutions and private organizations with complete workforce management support.",
+
+    features: [
+      "Skilled Labour",
+      "Office Staff",
+      "Civil Engineers",
+      "Security Staff",
+      "Technicians",
+      "Machine Operators",
+      "Supervisors",
+      "Support Staff",
+    ],
+  },
+
+  {
+  id: 11,
+
+  category: "Food Supply",
+
+  slug: "food-material-supply",
+
+  title: "Food Material Supply",
+
+  seoTitle: "Food Material Supply | Bakery, Prepared Foods, Indian Sweets & Snacks",
+
+  seoDescription:
+    "Professional food material supply services including bakery products, prepared foods, Indian sweets, snacks, cereals, pulses, legumes, and food products for government departments, institutions, schools, hostels, hospitals, and corporate organizations.",
+
+  heroTitle: "Food Material Supply",
+
+  heroSubtitle:
+    "Reliable supplier of quality food materials, bakery products, prepared foods, cereals, Indian sweets, snacks and institutional food supplies.",
+
+  icon: <FaUtensils />,
+
+  hero:
+    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400",
+
+  gallery: [],
+
+  short:
+    "Complete food material supply solutions for government and private organizations.",
+
+  description:
+  "We provide comprehensive food material supply services under Government e-Marketplace (GeM) and institutional procurement. Our product range includes bakery products, prepared foods, Indian sweets, Indian snacks & savouries, cereals and cereal products derived from cereal grains, roots, tubers, pulses, legumes and pith or soft core of palm tree (excluding bakery wafers under Food Category 7.0). We ensure quality, food safety, hygienic packaging and timely delivery for government departments, schools, colleges, hospitals, hostels and corporate organizations.",
+
+  features: [
+    "Food Material Supply",
+    "Bakery Products",
+    "Prepared Foods",
+    "Indian Sweets",
+    "Indian Snacks & Savouries",
+    "Cereals & Cereal Products",
+    "Pulses & Legumes",
+    "Roots & Tubers Products",
+    "Institutional Food Supply",
+    "Government Food Supply",
+    "Bulk Food Distribution",
+    "Quality & Hygienic Packaging",
+  ],
+},
+  
+  {
+    id: 5,
 
     category: "Transportation",
 
@@ -150,11 +327,11 @@ export const services = [
       "Reliable buses, cars and commercial vehicles for every requirement.",
 
     description:
-      "We provide buses, SUVs, luxury cars, tempo travellers and commercial vehicles for government departments, schools, companies and private clients.",
+      "We provide buses, SUVs, luxury cars, tempo travelers and commercial vehicles for government departments, schools, companies and private clients.",
 
     features: [
       "Luxury Buses",
-      "Tempo Traveller",
+      "Tempo Traveler",
       "SUV",
       "Taxi",
       "School Bus",
@@ -163,6 +340,7 @@ export const services = [
       "Outstation Trips",
     ],
   },
+  
 
   {
     id: 4,
@@ -206,47 +384,9 @@ export const services = [
     ],
   },
 
+  
+
   {
-    id: 5,
-
-    category: "Consultancy",
-
-    slug: "gst-itr",
-
-    title: "GST & ITR Consultancy",
-
-    seoTitle: "GST & Income Tax Consultancy",
-
-    seoDescription:
-      "GST registration, GST filing, ITR filing and accounting consultancy.",
-
-    heroTitle: "GST & ITR Consultancy",
-
-    heroSubtitle:
-      "Reliable taxation and financial consultancy for businesses.",
-
-    icon: <FaFileInvoiceDollar />,
-
-    hero:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400",
-
-    gallery: [],
-
-    short:
-      "Professional GST filing, taxation and income tax consultancy.",
-
-    description:
-      "We provide GST registration, GST filing, income tax return filing, bookkeeping and financial consultancy for individuals and businesses.",
-
-    features: [
-      "GST Registration",
-      "GST Return",
-      "ITR Filing",
-      "Accounting",
-      "Tax Consultancy",
-      "Business Registration",
-    ],
-  }, {
     id: 6,
 
     category: "Office",
@@ -288,52 +428,15 @@ export const services = [
       "Networking Equipment",
       "UPS & Power Backup",
       "Office Consumables",
+      "Furniture Supply",
+      "Stationary Supply",
+      "Sanitary & Toiletries Supply",
+      "Electrical Equipments"
+
     ],
   },
 
-  {
-    id: 7,
-
-    category: "Manpower",
-
-    slug: "manpower",
-
-    title: "Manpower Supply",
-
-    seoTitle: "Professional Manpower Supply Services",
-
-    seoDescription:
-      "Skilled and unskilled manpower solutions across India.",
-
-    heroTitle: "Professional Manpower Supply",
-
-    heroSubtitle:
-      "Reliable workforce solutions for every industry.",
-
-    icon: <FaUsers />,
-
-    hero:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1400",
-
-    gallery: [],
-
-    short:
-      "Professional manpower and staffing solutions.",
-
-    description:
-      "We provide skilled and unskilled manpower for government departments, industries, educational institutions and private organizations with complete workforce management support.",
-
-    features: [
-      "Skilled Labour",
-      "Office Staff",
-      "Civil Engineers",
-      "Security Staff",
-      "Technicians",
-      "Machine Operators",
-      "Supervisors",
-      "Support Staff",
-    ],
-  },
+  
 
   {
     id: 8,
@@ -397,51 +500,7 @@ export const services = [
       "Catering",
       "Event Coordination",
     ],
-  }, {
-    id: 9,
-
-    category: "Supply",
-
-    slug: "material-supply",
-
-    title: "Material Supply",
-
-    seoTitle: "Industrial & Construction Material Supply",
-
-    seoDescription:
-      "Supply of industrial, electrical and construction materials for government and private projects.",
-
-    heroTitle: "Material Supply",
-
-    heroSubtitle:
-      "Supplying quality materials for every project requirement.",
-
-    icon: <FaTruck />,
-
-    hero:
-      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1400",
-
-    gallery: [],
-
-
-    short:
-      "Industrial, electrical and construction material supply.",
-
-    description:
-      "We supply high-quality industrial products, electrical materials, construction items and government-approved products to institutions, industries and infrastructure projects across India.",
-
-    features: [
-      "Electrical Materials",
-      "Steel & Iron",
-      "Cement Supply",
-      "Industrial Products",
-      "Safety Equipment",
-      "Hardware Items",
-      "Construction Materials",
-      "Government Approved Products",
-    ],
-  },
-
+  }, 
   {
     id: 10,
 
