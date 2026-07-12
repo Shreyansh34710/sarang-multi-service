@@ -126,6 +126,13 @@ export default function Contact() {
               <p className="text-gray-600 mt-4">
 
                 +91 8868803808
+                
+
+              </p>
+              <p className="text-gray-600 mt-4">
+
+                +91 9528721445
+                
 
               </p>
 
@@ -147,8 +154,17 @@ export default function Contact() {
               <p className="text-gray-600 mt-4">
 
                 mjsgroup11@gmail.com
+                
 
               </p>
+              <p className="text-gray-600 mt-4">
+
+                madhavesmm@gmail.com
+                
+
+              </p>
+
+              
 
             </motion.div>
 

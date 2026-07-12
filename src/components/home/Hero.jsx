@@ -11,13 +11,13 @@ import Counter from "../common/Counter";
 export default function Hero() {
   const stats = [
     {
-      number: "Exposure Vists",
-      title: "  For five days",
+      number: "Exposure Visits",
+      title: "  For Five Days/Three Days/One Day",
       icon: <FaAward className="text-primary text-2xl" />,
     },
     {
-      number: "Construction And Reparing",
-      title: "Of Bulidings",
+      number: "Construction And Repairing",
+      title: "Of Buildings/Walls",
       icon: <FaBuilding className="text-primary text-2xl" />,
     },
     {
